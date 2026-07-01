@@ -1,0 +1,426 @@
+{% extends "base.html" %}
+{% block title %}Follow-ups — {{ company_name }}{% endblock %}
+
+{% block content %}
+<div class="page-hero slide-up mb-4">
+  <div class="row align-items-center">
+    <div class="col-lg-8">
+      <div class="hero-title"><i class="bi bi-calendar-check-fill"></i>Follow-ups</div>
+      <p class="hero-sub">Track and manage every follow-up task — stored locally, no email required.</p>
+    </div>
+    <div class="col-lg-4 d-none d-lg-flex justify-content-end gap-2 flex-wrap">
+      <button class="hero-btn" onclick="openAddModal()"><i class="bi bi-plus-circle-fill"></i>Add Follow-up</button>
+    </div>
+  </div>
+</div>
+
+<!-- Search & Filter -->
+<div class="card mb-4">
+  <div class="card-body">
+    <form action="{{ url_for('followups_page') }}" method="GET">
+      <div class="row g-2 align-items-end">
+        <div class="col-md-5">
+          <label class="form-label">Search</label>
+          <div class="inp-icon-wrap">
+            <i class="bi bi-search ico"></i>
+            <input type="text" name="search" class="form-ctrl" placeholder="Title, business, contact, notes…" value="{{ search }}">
+          </div>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Owner</label>
+          <select name="owner" class="form-ctrl form-sel">
+            <option value="">All Owners</option>
+            {% for o in owners %}<option {% if owner_filter==o %}selected{% endif %}>{{ o }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-primary w-100"><i class="bi bi-funnel-fill"></i> Filter</button>
+        </div>
+        <div class="col-md-2">
+          <a href="{{ url_for('followups_page') }}" class="btn btn-ghost w-100">Clear</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Due Today / Due Tomorrow -->
+<div class="row g-3 mb-3">
+  <div class="col-md-6 slide-up slide-up-2">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><i class="bi bi-calendar-day-fill" style="color:var(--danger)"></i>Due Today</div>
+        <span class="badge badge-high">{{ todays|length }}</span>
+      </div>
+      <div class="card-body" style="padding:0;max-height:340px;overflow-y:auto">
+        {% if todays %}
+        <table class="tbl">
+          <thead><tr><th style="padding-left:16px">Task</th><th>Owner</th><th>Actions</th></tr></thead>
+          <tbody>
+          {% for f in todays %}
+          <tr>
+            <td style="padding-left:16px">
+              <div style="font-weight:700">{{ f.title }}</div>
+              <div style="font-size:11.5px;color:var(--text-m)">{{ f.business_name or '—' }}{% if f.contact_person %} · {{ f.contact_person }}{% endif %}</div>
+            </td>
+            <td style="font-size:12.5px;color:var(--text-m)">{{ f.owner }}</td>
+            <td>
+              <div class="d-flex gap-1">
+                <button class="chip chip-crm" onclick="openEditFollowupModal({{ f.id }})" title="Edit"><i class="bi bi-pencil-fill"></i></button>
+                <button class="chip chip-email" onclick="completeFollowup({{ f.id }}, true)" title="Mark Completed"><i class="bi bi-check2-circle"></i></button>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <div class="empty" style="padding:32px"><div class="empty-icon"><i class="bi bi-calendar-check"></i></div><div class="empty-title">No follow-ups today</div></div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 slide-up slide-up-3">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><i class="bi bi-calendar2-plus-fill" style="color:var(--warning)"></i>Due Tomorrow</div>
+        <span class="badge badge-medium">{{ tomorrows|length }}</span>
+      </div>
+      <div class="card-body" style="padding:0;max-height:340px;overflow-y:auto">
+        {% if tomorrows %}
+        <table class="tbl">
+          <thead><tr><th style="padding-left:16px">Task</th><th>Owner</th><th>Actions</th></tr></thead>
+          <tbody>
+          {% for f in tomorrows %}
+          <tr>
+            <td style="padding-left:16px">
+              <div style="font-weight:700">{{ f.title }}</div>
+              <div style="font-size:11.5px;color:var(--text-m)">{{ f.business_name or '—' }}{% if f.contact_person %} · {{ f.contact_person }}{% endif %}</div>
+            </td>
+            <td style="font-size:12.5px;color:var(--text-m)">{{ f.owner }}</td>
+            <td>
+              <div class="d-flex gap-1">
+                <button class="chip chip-crm" onclick="openEditFollowupModal({{ f.id }})" title="Edit"><i class="bi bi-pencil-fill"></i></button>
+                <button class="chip chip-email" onclick="completeFollowup({{ f.id }}, true)" title="Mark Completed"><i class="bi bi-check2-circle"></i></button>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <div class="empty" style="padding:32px"><div class="empty-icon"><i class="bi bi-calendar2"></i></div><div class="empty-title">No follow-ups tomorrow</div></div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Overdue -->
+{% if overdue %}
+<div class="card mb-3 slide-up">
+  <div class="card-header">
+    <div class="card-title"><i class="bi bi-exclamation-triangle-fill" style="color:var(--danger)"></i>Overdue Follow-ups</div>
+    <span class="badge badge-high">{{ overdue|length }} overdue</span>
+  </div>
+  <div class="card-body" style="padding:0;overflow-x:auto">
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th style="padding-left:16px">Task</th><th>Was Due</th><th>Owner</th><th>Phone</th><th>Actions</th></tr></thead>
+        <tbody>
+        {% for f in overdue %}
+        <tr style="background:{% if loop.index <= 3 %}rgba(239,68,68,.04){% endif %}">
+          <td style="padding-left:16px">
+            <div style="font-weight:700">{{ f.title }}</div>
+            <div style="font-size:11.5px;color:var(--text-m)">{{ f.business_name or '—' }}{% if f.contact_person %} · {{ f.contact_person }}{% endif %}</div>
+          </td>
+          <td style="color:var(--danger);font-weight:700;font-size:13px">{{ f.due_date }}</td>
+          <td style="font-size:12.5px;color:var(--text-m)">{{ f.owner }}</td>
+          <td style="font-size:12.5px">{{ f.phone_number or '—' }}</td>
+          <td>
+            <div class="d-flex gap-1">
+              {% if f.phone_number %}<a href="tel:{{ f.phone_number }}" class="chip chip-call"><i class="bi bi-telephone-fill"></i></a>{% endif %}
+              <button class="chip chip-crm" onclick="openEditFollowupModal({{ f.id }})" title="Edit"><i class="bi bi-pencil-fill"></i></button>
+              <button class="chip chip-email" onclick="completeFollowup({{ f.id }}, true)" title="Mark Completed"><i class="bi bi-check2-circle"></i></button>
+              <button class="chip chip-delete" onclick="deleteFollowup({{ f.id }})" title="Delete"><i class="bi bi-trash3-fill"></i></button>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- Upcoming Follow-ups -->
+<div class="card mb-3 slide-up slide-up-1">
+  <div class="card-header">
+    <div class="card-title"><i class="bi bi-calendar-range-fill" style="color:var(--primary)"></i>Upcoming Follow-ups</div>
+    <span style="font-size:12px;color:var(--text-m)">{{ upcoming|length }} scheduled</span>
+  </div>
+  <div class="card-body" style="padding:0;overflow-x:auto">
+    {% if upcoming %}
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th style="padding-left:16px">Task</th><th>Due Date</th><th>Owner</th><th>Notes</th><th>Actions</th></tr></thead>
+        <tbody>
+        {% for f in upcoming %}
+        <tr>
+          <td style="padding-left:16px">
+            <div style="font-weight:700">{{ f.title }}</div>
+            <div style="font-size:11.5px;color:var(--text-m)">{{ f.business_name or '—' }}{% if f.contact_person %} · {{ f.contact_person }}{% endif %}</div>
+          </td>
+          <td style="font-weight:600;font-size:13px">{{ f.due_date }}</td>
+          <td style="font-size:12.5px;color:var(--text-m)">{{ f.owner }}</td>
+          <td style="font-size:12.5px;color:var(--text-m)">{{ f.notes or '—' }}</td>
+          <td>
+            <div class="d-flex gap-1">
+              {% if f.lead_id %}<a href="{{ url_for('lead_detail', lead_id=f.lead_id) }}" class="chip chip-crm" title="View Lead"><i class="bi bi-eye-fill"></i></a>{% endif %}
+              <button class="chip chip-edit" onclick="openEditFollowupModal({{ f.id }})" title="Edit"><i class="bi bi-pencil-fill"></i></button>
+              <button class="chip chip-email" onclick="completeFollowup({{ f.id }}, true)" title="Mark Completed"><i class="bi bi-check2-circle"></i></button>
+              <button class="chip chip-delete" onclick="deleteFollowup({{ f.id }})" title="Delete"><i class="bi bi-trash3-fill"></i></button>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty" style="padding:32px"><div class="empty-icon"><i class="bi bi-calendar-range"></i></div><div class="empty-title">No upcoming follow-ups</div></div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Completed Follow-ups -->
+<div class="card slide-up slide-up-2">
+  <div class="card-header">
+    <div class="card-title"><i class="bi bi-check-circle-fill" style="color:var(--success)"></i>Completed Follow-ups</div>
+    <span style="font-size:12px;color:var(--text-m)">{{ completed|length }} completed</span>
+  </div>
+  <div class="card-body" style="padding:0;overflow-x:auto">
+    {% if completed %}
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th style="padding-left:16px">Task</th><th>Was Due</th><th>Owner</th><th>Completed On</th><th>Actions</th></tr></thead>
+        <tbody>
+        {% for f in completed %}
+        <tr style="opacity:.75">
+          <td style="padding-left:16px">
+            <div style="font-weight:700;text-decoration:line-through">{{ f.title }}</div>
+            <div style="font-size:11.5px;color:var(--text-m)">{{ f.business_name or '—' }}</div>
+          </td>
+          <td style="font-size:13px">{{ f.due_date }}</td>
+          <td style="font-size:12.5px;color:var(--text-m)">{{ f.owner }}</td>
+          <td style="font-size:12.5px;color:var(--text-m)">{{ f.completed_at|format_dt if f.completed_at else '—' }}</td>
+          <td>
+            <div class="d-flex gap-1">
+              <button class="chip chip-crm" onclick="completeFollowup({{ f.id }}, false)" title="Reopen"><i class="bi bi-arrow-counterclockwise"></i></button>
+              <button class="chip chip-delete" onclick="deleteFollowup({{ f.id }})" title="Delete"><i class="bi bi-trash3-fill"></i></button>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty" style="padding:32px"><div class="empty-icon"><i class="bi bi-check-circle"></i></div><div class="empty-title">No completed follow-ups yet</div></div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Add / Edit Follow-up Modal -->
+<div class="modal-overlay" id="followupModal">
+  <div class="modal-box" style="width:min(560px,95vw)">
+    <div class="modal-head">
+      <div class="modal-head-title" id="followupModalTitle"><i class="bi bi-calendar-plus-fill"></i>Add Follow-up</div>
+      <button class="modal-close" onclick="closeFollowupModal()"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="fuId" value="">
+      <div class="row g-3">
+        <div class="col-12">
+          <label class="form-label">Link to Existing Lead (optional)</label>
+          <select id="fuLeadId" class="form-ctrl form-sel" onchange="fillFromLead()">
+            <option value="">— None / Manual Entry —</option>
+            {% for lead in leads %}<option value="{{ lead.id }}" data-name="{{ lead.business_name }}" data-contact="{{ lead.contact_person or '' }}" data-phone="{{ lead.phone_number or '' }}">{{ lead.business_name }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-12">
+          <label class="form-label">Title *</label>
+          <input type="text" id="fuTitle" class="form-ctrl" placeholder="e.g. Call to discuss proposal">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Business Name</label>
+          <input type="text" id="fuBusinessName" class="form-ctrl">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Contact Person</label>
+          <input type="text" id="fuContactPerson" class="form-ctrl">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Phone Number</label>
+          <input type="text" id="fuPhone" class="form-ctrl">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Due Date *</label>
+          <input type="date" id="fuDueDate" class="form-ctrl">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Owner</label>
+          <input type="text" id="fuOwner" class="form-ctrl" placeholder="Sales exec…">
+        </div>
+        <div class="col-12">
+          <label class="form-label">Notes</label>
+          <textarea id="fuNotes" class="form-ctrl" rows="3" placeholder="Any additional details…"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeFollowupModal()">Cancel</button>
+      <button class="btn btn-primary" id="fuSaveBtn" onclick="saveFollowup()"><i class="bi bi-check2-circle me-1"></i>Save Follow-up</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let editingFollowupId = null;
+
+function openAddModal(){
+  editingFollowupId = null;
+  document.getElementById('followupModalTitle').innerHTML = '<i class="bi bi-calendar-plus-fill"></i>Add Follow-up';
+  document.getElementById('fuId').value = '';
+  document.getElementById('fuLeadId').value = '';
+  document.getElementById('fuTitle').value = '';
+  document.getElementById('fuBusinessName').value = '';
+  document.getElementById('fuContactPerson').value = '';
+  document.getElementById('fuPhone').value = '';
+  document.getElementById('fuDueDate').value = '';
+  document.getElementById('fuOwner').value = '';
+  document.getElementById('fuNotes').value = '';
+  document.getElementById('followupModal').classList.add('open');
+}
+
+function closeFollowupModal(){
+  document.getElementById('followupModal').classList.remove('open');
+}
+
+function fillFromLead(){
+  const sel = document.getElementById('fuLeadId');
+  const opt = sel.options[sel.selectedIndex];
+  if (!opt || !opt.value) return;
+  if (!document.getElementById('fuBusinessName').value) document.getElementById('fuBusinessName').value = opt.dataset.name || '';
+  if (!document.getElementById('fuContactPerson').value) document.getElementById('fuContactPerson').value = opt.dataset.contact || '';
+  if (!document.getElementById('fuPhone').value) document.getElementById('fuPhone').value = opt.dataset.phone || '';
+}
+
+function openEditFollowupModal(id){
+  fetch(`/api/followups/${id}`)
+    .then(r => r.json())
+    .then(f => {
+      editingFollowupId = id;
+      document.getElementById('followupModalTitle').innerHTML = '<i class="bi bi-pencil-fill"></i>Edit Follow-up';
+      document.getElementById('fuId').value = f.id;
+      document.getElementById('fuLeadId').value = f.lead_id || '';
+      document.getElementById('fuTitle').value = f.title || '';
+      document.getElementById('fuBusinessName').value = f.business_name || '';
+      document.getElementById('fuContactPerson').value = f.contact_person || '';
+      document.getElementById('fuPhone').value = f.phone_number || '';
+      document.getElementById('fuDueDate').value = f.due_date || '';
+      document.getElementById('fuOwner').value = f.owner || '';
+      document.getElementById('fuNotes').value = f.notes || '';
+      document.getElementById('followupModal').classList.add('open');
+    })
+    .catch(e => showToast('Failed to load follow-up: ' + e, 'danger'));
+}
+
+function saveFollowup(){
+  const title = document.getElementById('fuTitle').value.trim();
+  const dueDate = document.getElementById('fuDueDate').value;
+  if (!title || !dueDate){
+    showToast('Title and due date are required.', 'warning');
+    return;
+  }
+  const payload = {
+    lead_id: document.getElementById('fuLeadId').value || null,
+    title: title,
+    business_name: document.getElementById('fuBusinessName').value,
+    contact_person: document.getElementById('fuContactPerson').value,
+    phone_number: document.getElementById('fuPhone').value,
+    due_date: dueDate,
+    owner: document.getElementById('fuOwner').value || 'Unassigned',
+    notes: document.getElementById('fuNotes').value,
+  };
+  const btn = document.getElementById('fuSaveBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Saving…';
+
+  const url = editingFollowupId ? `/api/followups/${editingFollowupId}/edit` : '/api/followups/add';
+  fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+    .then(r => r.json())
+    .then(res => {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="bi bi-check2-circle me-1"></i>Save Follow-up';
+      if (res.success){
+        showToast(editingFollowupId ? 'Follow-up updated!' : 'Follow-up added!', 'success');
+        closeFollowupModal();
+        location.reload();
+      } else {
+        showToast(res.error || 'Failed to save follow-up.', 'danger');
+      }
+    })
+    .catch(e => {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="bi bi-check2-circle me-1"></i>Save Follow-up';
+      showToast('Network error: ' + e, 'danger');
+    });
+}
+
+function completeFollowup(id, completed){
+  fetch(`/api/followups/${id}/complete`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ completed: completed })
+  })
+    .then(r => r.json())
+    .then(res => {
+      if (res.success){
+        showToast(completed ? 'Follow-up marked as completed.' : 'Follow-up reopened.', 'success');
+        location.reload();
+      } else {
+        showToast(res.error || 'Action failed.', 'danger');
+      }
+    })
+    .catch(e => showToast('Network error: ' + e, 'danger'));
+}
+
+function deleteFollowup(id){
+  if (!confirm('Delete this follow-up? This cannot be undone.')) return;
+  fetch(`/api/followups/${id}/delete`, { method: 'POST' })
+    .then(r => r.json())
+    .then(res => {
+      if (res.success){
+        showToast('Follow-up deleted.', 'success');
+        location.reload();
+      } else {
+        showToast(res.error || 'Failed to delete follow-up.', 'danger');
+      }
+    })
+    .catch(e => showToast('Network error: ' + e, 'danger'));
+}
+
+document.getElementById('followupModal').addEventListener('click', e=>{
+  if (e.target === document.getElementById('followupModal')) closeFollowupModal();
+});
+</script>
+{% endblock %}

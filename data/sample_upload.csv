@@ -1,0 +1,4 @@
+Business_Name,Business_Type,Company_Size,Location,Contact_Person,Designation,Email,Phone_Number,Alternate_Phone,WhatsApp_Number,Website_URL,Address,City,State,Postal_Code,Has_Website,Has_Facebook,Has_Instagram,Google_Rating,Google_Reviews,Running_Ads,Previous_Interaction,Online_Engagement
+Sunrise Bakery,Food & Beverage,Small,Chennai,Ravi Kumar,Owner,ravi@sunrisebakery.com,9876543210,,9876543210,https://sunrisebakery.com,12 Anna Salai,Chennai,Tamil Nadu,600001,1,1,1,4.5,120,0,1,3
+Tech Solutions Ltd,IT Services,Medium,Coimbatore,Priya Sharma,CEO,priya@techsolutions.in,9123456789,9111111111,9123456789,https://techsolutions.in,45 Avinashi Road,Coimbatore,Tamil Nadu,641001,1,1,0,4.2,85,1,2,4
+Green Pharma Store,Pharmacy,Small,Madurai,Anand Raj,Manager,anand@greenpharma.com,9988776655,,9988776655,,7 South Street,Madurai,Tamil Nadu,625001,0,1,0,3.8,30,0,0,1

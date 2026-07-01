@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Upload History — {{ company_name }}{% endblock %}
+
+{% block content %}
+<div class="ph">
+  <div><h1 class="ph-title"><i class="bi bi-folder2-open"></i>Upload History</h1><p class="ph-sub">All file upload sessions and processing status</p></div>
+  <a href="{{ url_for('upload') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i>New Upload</a>
+</div>
+<div class="card">
+  <div class="card-body" style="padding:0;overflow-x:auto">
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th style="padding-left:20px">#</th><th>Filename</th><th>Rows</th><th>Date</th><th>Time</th><th>Status</th><th>Notes</th></tr></thead>
+      <tbody>{% for upload in uploads %}
+      <tr>
+        <td style="padding-left:20px;color:var(--text-m)">{{ loop.index }}</td>
+        <td><div class="d-flex align-items-center gap-2"><i class="bi bi-file-earmark-spreadsheet" style="color:var(--success);font-size:18px"></i><span style="font-weight:600">{{ upload.filename }}</span></div></td>
+        <td><span class="badge badge-new">{{ upload.rows_uploaded }} rows</span></td>
+        <td style="font-size:13px;color:var(--text-m)">{{ upload.upload_date or '—' }}</td>
+        <td style="font-size:13px;color:var(--text-m)">{{ upload.upload_time or '—' }}</td>
+        <td>{% if upload.status=='Success' %}<span class="badge badge-success"><i class="bi bi-check-circle-fill me-1"></i>Success</span>{% elif upload.status=='Failed' %}<span class="badge badge-high"><i class="bi bi-x-circle-fill me-1"></i>Failed</span>{% else %}<span class="badge badge-medium">{{ upload.status }}</span>{% endif %}</td>
+        <td style="font-size:12px;color:var(--text-m);max-width:200px">{{ upload.notes or '—' }}</td>
+      </tr>
+      {% else %}<tr><td colspan="7"><div class="empty"><div class="empty-icon"><i class="bi bi-folder-x"></i></div><div class="empty-title">No uploads yet</div><div class="empty-sub"><a href="{{ url_for('upload') }}">Upload your first file</a></div></div></td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+</div>
+{% endblock %}

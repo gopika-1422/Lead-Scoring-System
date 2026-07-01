@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Upload & Predict — {{ company_name }}{% endblock %}
+
+{% block content %}
+<div class="page-hero slide-up mb-4">
+  <div class="hero-title"><i class="bi bi-cloud-upload-fill"></i>Upload Leads &amp; Run AI Prediction</div>
+  <p class="hero-sub">Upload a CSV or Excel file — Random Forest model scores every lead 0–100% instantly</p>
+</div>
+
+{% if not model_ready %}
+<div class="flash-item flash-danger mb-3"><i class="bi bi-exclamation-octagon-fill"></i><span><strong>Model not trained.</strong> Run <code>python train_model.py</code> first.</span></div>
+{% endif %}
+
+<div class="row g-4">
+  <!-- Upload form -->
+  <div class="col-lg-8 slide-up">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><i class="bi bi-file-earmark-arrow-up"></i>Upload Lead File</div>
+        <div class="d-flex gap-2">
+          <a href="{{ url_for('download_sample_csv') }}"  class="btn btn-ghost btn-sm"><i class="bi bi-filetype-csv"></i> Sample CSV</a>
+          <a href="{{ url_for('download_sample_xlsx') }}" class="btn btn-ghost btn-sm"><i class="bi bi-file-earmark-excel"></i> Sample Excel</a>
+        </div>
+      </div>
+      <div class="card-body">
+        <form action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data" id="uploadForm">
+          <div class="drop-zone" id="dropZone">
+            <input type="file" name="file" id="fileInput" accept=".csv,.xlsx,.xls" {% if not model_ready %}disabled{% endif %}>
+            <div id="dzDefault">
+              <i class="bi bi-cloud-arrow-up-fill dz-icon" style="animation:float 3s ease-in-out infinite"></i>
+              <div class="dz-title">Drag &amp; drop your file here</div>
+              <p class="dz-sub">or click to browse · CSV &amp; XLSX · Max 16 MB</p>
+            </div>
+            <div id="dzPreview" class="d-none" style="display:flex;flex-direction:column;align-items:center;gap:10px">
+              <i class="bi bi-file-earmark-check-fill" style="font-size:44px;color:var(--success)"></i>
+              <div id="dzFileName" style="font-size:15px;font-weight:700;color:var(--primary)"></div>
+              <div id="dzFileSize" style="font-size:12px;color:var(--text-m)"></div>
+              <button type="button" class="btn btn-ghost btn-sm" id="clearFile"><i class="bi bi-x-circle me-1"></i>Remove</button>
+            </div>
+          </div>
+
+          <!-- Progress -->
+          <div id="uploadProgress" class="d-none mt-3">
+            <div class="d-flex justify-content-between mb-1">
+              <span style="font-size:12.5px;color:var(--text-m)" id="uploadStage">Processing…</span>
+              <span style="font-size:12.5px;color:var(--text-m)" id="uploadPct">0%</span>
+            </div>
+            <div style="height:8px;background:var(--border);border-radius:4px;overflow:hidden">
+              <div id="uploadBar" style="height:100%;width:0%;background:var(--primary);border-radius:4px;transition:width .4s ease"></div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-predict mt-4" id="predictBtn" {% if not model_ready %}disabled{% endif %}>
+            <i class="bi bi-magic"></i><span id="predictBtnText">Predict Conversion Probability</span>
+          </button>
+        </form>
+
+        <!-- Column guide -->
+        <div class="mt-4 pt-4" style="border-top:1px solid var(--border)">
+          <div class="card-title mb-3"><i class="bi bi-table"></i>File Column Guide</div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div style="font-size:11px;font-weight:700;color:var(--text-m);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Required <span style="color:var(--danger)">★</span></div>
+              {% for col in ['Business_Name','Business_Type','Company_Size','Location','Has_Website','Has_Facebook','Has_Instagram','Google_Rating','Google_Reviews','Running_Ads','Previous_Interaction','Online_Engagement'] %}
+              <span class="col-req">{{ col }}</span>
+              {% endfor %}
+            </div>
+            <div class="col-md-6">
+              <div style="font-size:11px;font-weight:700;color:var(--text-m);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Optional (CRM)</div>
+              {% for col in ['Contact_Person','Designation','Email','Phone_Number','WhatsApp_Number','Website_URL','City','State','Address','Postal_Code','Alternate_Phone'] %}
+              <span class="col-opt">{{ col }}</span>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right panel -->
+  <div class="col-lg-4">
+    <div class="card mb-3 slide-up slide-up-1">
+      <div class="card-header"><div class="card-title"><i class="bi bi-cpu-fill"></i>Model Status</div></div>
+      <div class="card-body">
+        {% if model_ready %}
+        <div class="flash-item flash-success" style="font-size:13px"><i class="bi bi-check-circle-fill"></i>Random Forest model loaded &amp; ready</div>
+        {% else %}
+        <div class="flash-item flash-danger"  style="font-size:13px"><i class="bi bi-x-circle-fill"></i>Run <code>python train_model.py</code></div>
+        {% endif %}
+        <a href="{{ url_for('performance') }}" class="btn btn-outline w-100 justify-content-center mt-2" style="margin-top:10px"><i class="bi bi-activity"></i>View Metrics</a>
+      </div>
+    </div>
+
+    <div class="card mb-3 slide-up slide-up-2">
+      <div class="card-header"><div class="card-title"><i class="bi bi-flag-fill"></i>Scoring Guide</div></div>
+      <div class="card-body">
+        <div class="pg">
+          <div class="pg-row pg-hot"><span class="pg-badge">HOT</span><span class="pg-range">80–100%</span><span style="font-size:12.5px;font-weight:600">🔴 High</span><span class="pg-action">Call Now</span></div>
+          <div class="pg-row pg-warm"><span class="pg-badge" style="background:#FEF3C7;color:#92400E">WARM</span><span class="pg-range">60–79%</span><span style="font-size:12.5px;font-weight:600">🟡 Medium</span><span class="pg-action">Schedule</span></div>
+          <div class="pg-row pg-cold"><span class="pg-badge" style="background:#DBEAFE;color:#1E40AF">COLD</span><span class="pg-range">0–59%</span><span style="font-size:12.5px;font-weight:600">🔵 Low</span><span class="pg-action">Nurture</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card slide-up slide-up-3">
+      <div class="card-header"><div class="card-title"><i class="bi bi-diagram-2-fill"></i>Workflow</div></div>
+      <div class="card-body" style="padding:0">
+        {% for icon,label in [('bi-upload','Upload CSV / Excel'),('bi-shield-check','Validate Columns'),('bi-copy','Detect Duplicates'),('bi-cpu-fill','RF Prediction'),('bi-percent','Score 0–100%'),('bi-flag-fill','Assign Priority'),('bi-database-fill','Save to SQLite'),('bi-download','Generate Exports')] %}
+        <div class="d-flex align-items-center gap-3 px-4 py-2" style="border-bottom:1px solid var(--border){% if loop.last %};border-bottom:none{% endif %}">
+          <i class="bi {{ icon }}" style="color:var(--primary);width:16px;text-align:center;flex-shrink:0"></i>
+          <span style="font-size:13px;color:var(--text-2)">{{ label }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}<script src="{{ url_for('static', filename='js/upload.js') }}"></script>{% endblock %}

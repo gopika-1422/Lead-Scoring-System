@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Feature Importance — {{ company_name }}{% endblock %}
+
+{% block content %}
+<div class="ph">
+  <div><h1 class="ph-title"><i class="bi bi-bar-chart-steps"></i>Feature Importance</h1><p class="ph-sub">Top predictors driving the Random Forest model</p></div>
+  <a href="{{ url_for('performance') }}" class="btn btn-outline btn-sm"><i class="bi bi-cpu-fill"></i> Model Performance</a>
+</div>
+{% if not fi_data %}
+<div class="flash-item flash-warning"><i class="bi bi-exclamation-triangle-fill"></i><span>No data. Run <code>python train_model.py</code> first.</span></div>
+{% else %}
+<div class="row g-4">
+  <div class="col-lg-7 slide-up"><div class="card"><div class="card-header"><div class="card-title"><i class="bi bi-bar-chart-fill"></i>Feature Importance Chart</div></div><div class="card-body" style="padding:12px"><div id="featureChart" style="height:420px"></div></div></div></div>
+  <div class="col-lg-5 slide-up slide-up-1">
+    <div class="card"><div class="card-header"><div class="card-title"><i class="bi bi-table"></i>Importance Ranking</div></div>
+    <div class="card-body" style="padding:0">
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th style="padding-left:16px">Rank</th><th>Feature</th><th>Score</th><th>Bar</th></tr></thead>
+      <tbody>{% for item in fi_data %}
+      <tr><td style="padding-left:16px"><span class="badge badge-new">{{ loop.index }}</span></td><td style="font-weight:600;font-size:13px">{{ item.Feature }}</td><td style="font-size:12.5px;color:var(--text-m)">{{ "%.4f"|format(item.Importance) }}</td><td style="min-width:80px"><div class="stat-bar" style="background:var(--border)"><div class="stat-bar-fill" style="background:var(--primary);width:{{ (item.Importance/fi_data[0].Importance*100)|round(1) }}%"></div></div></td></tr>
+      {% endfor %}</tbody></table></div>
+    </div></div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}{% if fi_data %}<script>
+const fiData={{ fi_data|tojson }};const dark=document.documentElement.getAttribute('data-theme')==='dark';
+Plotly.newPlot('featureChart',[{type:'bar',orientation:'h',x:fiData.map(d=>d.Importance).reverse(),y:fiData.map(d=>d.Feature).reverse(),marker:{color:fiData.map((_,i)=>`hsl(${215+i*10},${70-i}%,${dark?52:45}%)`),line:{color:'rgba(255,255,255,.3)',width:1}},text:fiData.map(d=>d.Importance.toFixed(4)).reverse(),textposition:'outside',hovertemplate:'<b>%{y}</b><br>%{x:.4f}<extra></extra>'}],{paper_bgcolor:'transparent',plot_bgcolor:'transparent',font:{family:'Inter,sans-serif',size:11.5,color:dark?'#8B949E':'#64748B'},xaxis:{gridcolor:dark?'#30363D':'#E2E8F0',zeroline:false},yaxis:{automargin:true},margin:{l:170,r:80,t:16,b:36}},{responsive:true,displayModeBar:false});
+</script>{% endif %}{% endblock %}

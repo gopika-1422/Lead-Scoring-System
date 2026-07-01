@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block title %}History — {{ company_name }}{% endblock %}
+
+{% block content %}
+<div class="ph">
+  <div>
+    <h1 class="ph-title"><i class="bi bi-clock-history"></i>Prediction History</h1>
+    <p class="ph-sub">{{ total_count }} leads — search, filter, edit and manage your CRM pipeline</p>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    <a href="{{ url_for('export_csv') }}"   class="btn btn-success btn-sm"><i class="bi bi-filetype-csv"></i> CSV</a>
+    <a href="{{ url_for('export_excel') }}" class="btn btn-success btn-sm"><i class="bi bi-file-earmark-excel"></i> Excel</a>
+    <a href="{{ url_for('export_pdf') }}"   class="btn btn-danger  btn-sm"><i class="bi bi-file-earmark-pdf"></i> PDF</a>
+    <a href="{{ url_for('upload') }}"       class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> New Upload</a>
+  </div>
+</div>
+
+<!-- Filters -->
+<div class="card mb-4">
+  <div class="card-body">
+    <form action="{{ url_for('history') }}" method="GET">
+      <div class="row g-2 align-items-end">
+        <div class="col-md-3">
+          <label class="form-label">Search</label>
+          <div class="inp-icon-wrap">
+            <i class="bi bi-search ico"></i>
+            <input type="text" name="search" class="form-ctrl" placeholder="Name, email, phone…" value="{{ filters.search }}">
+          </div>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Priority</label>
+          <select name="priority" class="form-ctrl form-sel">
+            <option value="">All</option>
+            {% for p in ['High','Medium','Low'] %}<option {% if filters.priority==p %}selected{% endif %}>{{ p }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Status</label>
+          <select name="status" class="form-ctrl form-sel">
+            <option value="">All</option>
+            {% for s in statuses %}<option {% if filters.status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Business Type</label>
+          <select name="business_type" class="form-ctrl form-sel">
+            <option value="">All</option>
+            {% for bt in business_types %}<option {% if filters.business_type==bt %}selected{% endif %}>{{ bt }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Sort</label>
+          <select name="sort" class="form-ctrl form-sel">
+            <option value="score_desc" {% if filters.sort=='score_desc' %}selected{% endif %}>Highest Score</option>
+            <option value="score_asc"  {% if filters.sort=='score_asc'  %}selected{% endif %}>Lowest Score</option>
+            <option value="newest"     {% if filters.sort=='newest'     %}selected{% endif %}>Newest First</option>
+            <option value="oldest"     {% if filters.sort=='oldest'     %}selected{% endif %}>Oldest First</option>
+            <option value="name"       {% if filters.sort=='name'       %}selected{% endif %}>Name A–Z</option>
+          </select>
+        </div>
+        <div class="col-md-1 d-flex gap-1">
+          <button type="submit" class="btn btn-primary btn-sm w-100 justify-content-center"><i class="bi bi-funnel-fill"></i></button>
+          <a href="{{ url_for('history') }}" class="btn btn-ghost btn-sm justify-content-center" title="Reset"><i class="bi bi-x-lg"></i></a>
+        </div>
+      </div>
+      <!-- Score range -->
+      <div class="row g-2 mt-1">
+        <div class="col-md-2">
+          <label class="form-label">Score Min (%)</label>
+          <input type="number" name="score_min" class="form-ctrl" placeholder="0" min="0" max="100" value="{{ filters.score_min or '' }}">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Score Max (%)</label>
+          <input type="number" name="score_max" class="form-ctrl" placeholder="100" min="0" max="100" value="{{ filters.score_max or '' }}">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Owner</label>
+          <select name="owner" class="form-ctrl form-sel">
+            <option value="">All</option>
+            {% for o in owners %}<option {% if filters.owner==o %}selected{% endif %} value="{{ o }}">{{ o }}</option>{% endfor %}
+          </select>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Table -->
+<div class="card">
+  <div class="card-body" style="padding:0;overflow-x:auto">
+    <div class="tbl-wrap">
+      <table class="tbl" id="historyTable">
+        <thead>
+          <tr>
+            <th style="width:36px">#</th>
+            <th>Business</th>
+            <th>Contact</th>
+            <th>Score</th>
+            <th>Priority</th>
+            <th>Recommendation</th>
+            <th>Status</th>
+            <th>Owner</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for lead in predictions %}
+        <tr data-lead-id="{{ lead.id }}">
+          <td style="color:var(--text-m);font-size:12px">{{ loop.index }}</td>
+          <td>
+            <a href="{{ url_for('lead_detail', lead_id=lead.id) }}" style="font-weight:700;color:var(--text)">{{ lead.business_name }}</a>
+            <div style="font-size:11.5px;color:var(--text-m)">{{ lead.business_type }} · {{ lead.location }}</div>
+          </td>
+          <td>
+            <div style="font-size:13px">{{ lead.contact_person or '—' }}</div>
+            <div style="font-size:11.5px;color:var(--text-m)">{{ lead.designation or '' }}</div>
+          </td>
+          <td>
+            <div class="score-cell {% if lead.score>=80 %}s-high{% elif lead.score>=60 %}s-med{% else %}s-low{% endif %}">
+              <div class="score-num">{{ lead.score|round(1) }}%</div>
+              <div class="score-bar"><div class="score-fill" style="width:{{ lead.score }}%"></div></div>
+            </div>
+          </td>
+          <td class="priority-cell">
+            {% if lead.priority=='High' %}<span class="badge badge-high">🔴 High</span>
+            {% elif lead.priority=='Medium' %}<span class="badge badge-medium">🟡 Medium</span>
+            {% else %}<span class="badge badge-low">🔵 Low</span>{% endif %}
+          </td>
+          <td style="font-size:12.5px;color:var(--text-m)">{{ lead.recommendation }}</td>
+          <td>
+            <form action="{{ url_for('update_status', lead_id=lead.id) }}" method="POST">
+              <select name="status" class="status-select" onchange="this.form.submit()">
+                {% for s in statuses %}<option {% if lead.status==s %}selected{% endif %} value="{{ s }}">{{ s }}</option>{% endfor %}
+              </select>
+            </form>
+          </td>
+          <td>
+            <form action="{{ url_for('update_owner', lead_id=lead.id) }}" method="POST" class="d-flex gap-1">
+              <input type="text" name="owner" class="form-ctrl" style="width:110px;padding:5px 8px;font-size:12px" value="{{ lead.owner }}" placeholder="Assign…">
+              <button type="submit" class="btn btn-ghost btn-sm" style="padding:5px 8px"><i class="bi bi-check2"></i></button>
+            </form>
+          </td>
+          <td>
+            <div class="d-flex gap-1 flex-wrap">
+              {% if lead.phone_number %}<a href="tel:{{ lead.phone_number }}" class="chip chip-call" title="Call"><i class="bi bi-telephone-fill"></i></a>{% endif %}
+              {% if lead.whatsapp_number or lead.phone_number %}<a href="{{ build_whatsapp_link(lead.whatsapp_number or lead.phone_number) }}" target="_blank" class="chip chip-wa" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>{% endif %}
+              <a href="{{ url_for('lead_detail', lead_id=lead.id) }}" class="chip chip-crm" title="CRM View"><i class="bi bi-eye-fill"></i></a>
+              <button class="chip chip-edit" onclick="openEditModal({{ lead.id }})" title="Edit Lead"><i class="bi bi-pencil-fill"></i>Edit</button>
+              <button class="chip chip-delete" onclick="openDeleteModal({{ lead.id }}, this.closest('tr'))" title="Delete Lead"><i class="bi bi-trash3-fill"></i>Delete</button>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9"><div class="empty"><div class="empty-icon"><i class="bi bi-inbox"></i></div><div class="empty-title">No predictions found</div><div class="empty-sub"><a href="{{ url_for('upload') }}">Upload a file</a> to get started</div></div></td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

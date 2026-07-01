@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard — {{ company_name }}{% endblock %}
+
+{% block content %}
+<div class="ph">
+  <div>
+    <h1 class="ph-title"><i class="bi bi-trophy-fill" style="color:#D97706"></i>Lead Leaderboard</h1>
+    <p class="ph-sub">{{ total }} leads ranked by AI conversion probability — highest to lowest</p>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    <a href="{{ url_for('export_csv') }}"   class="btn btn-success btn-sm"><i class="bi bi-filetype-csv"></i> CSV</a>
+    <a href="{{ url_for('export_excel') }}" class="btn btn-success btn-sm"><i class="bi bi-file-earmark-excel"></i> Excel</a>
+  </div>
+</div>
+
+<!-- Filter bar -->
+<div class="card mb-4">
+  <div class="card-body">
+    <form action="{{ url_for('leaderboard') }}" method="GET">
+      <div class="row g-2 align-items-end">
+        <div class="col-md-5">
+          <div class="inp-icon-wrap">
+            <i class="bi bi-search ico"></i>
+            <input type="text" name="search" class="form-ctrl" placeholder="Search businesses, contacts…" value="{{ search }}">
+          </div>
+        </div>
+        <div class="col-md-2">
+          <select name="priority" class="form-ctrl form-sel">
+            <option value="">All Priorities</option>
+            {% for p in ['High','Medium','Low'] %}<option {% if priority_filter==p %}selected{% endif %} value="{{ p }}">{{ p }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2">
+          <select name="status" class="form-ctrl form-sel">
+            <option value="">All Statuses</option>
+            {% for s in statuses %}<option {% if status_filter==s %}selected{% endif %} value="{{ s }}">{{ s }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-auto d-flex gap-2">
+          <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-funnel-fill"></i> Filter</button>
+          <a href="{{ url_for('leaderboard') }}" class="btn btn-ghost btn-sm"><i class="bi bi-x-lg"></i></a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- TOP 3 PODIUM CARDS -->
+{% if predictions|length >= 1 %}
+<div class="lb-top3 mb-4">
+  {% for lead in predictions[:3] %}
+  {% set medal = ['🥇','🥈','🥉'][loop.index0] %}
+  {% set cls   = ['gold','silver','bronze'][loop.index0] %}
+  {% set rank_label = ['1st Place','2nd Place','3rd Place'][loop.index0] %}
+  <div class="lb-card {{ cls }} slide-up" style="animation-delay:{{ loop.index0 * 0.08 }}s">
+    <div class="lb-card-rank">{{ rank_label }}</div>
+    <div class="lb-card-medal">{{ medal }}</div>
+    <div class="lb-card-name">{{ lead.business_name }}</div>
+    <div class="lb-card-type">{{ lead.business_type or '' }}</div>
+    {% if lead.location %}<div class="lb-card-loc"><i class="bi bi-geo-alt-fill me-1"></i>{{ lead.location }}</div>{% endif %}
+    <div class="lb-card-score">{{ lead.score|round(1) }}%</div>
+    <div class="lb-card-score-label">Conversion Probability</div>
+    <div class="lb-card-bar"><div class="lb-card-bar-fill" style="width:{{ lead.score }}%"></div></div>
+    <div class="lb-card-badge">
+      {% if lead.priority=='High' %}🔴 High Priority{% elif lead.priority=='Medium' %}🟡 Medium Priority{% else %}🔵 Low Priority{% endif %}
+    </div><br>
+    <a href="{{ url_for('lead_detail', lead_id=lead.id) }}" class="lb-card-btn"><i class="bi bi-eye-fill"></i>View CRM</a>
+  </div>
+  {% endfor %}
+  {% if predictions|length < 3 %}
+    {% for i in range(3 - predictions|length) %}
+    <div class="lb-card" style="background:var(--surface2);border:2px dashed var(--border);color:var(--text-m);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
+      <i class="bi bi-trophy" style="font-size:32px;opacity:.3"></i>
+      <div style="font-size:13px">Waiting for leads</div>
+    </div>
+    {% endfor %}
+  {% endif %}
+</div>
+{% endif %}
+
+<!-- FULL RANKINGS TABLE -->
+<div class="card">
+  <div class="card-header">
+    <div class="card-title"><i class="bi bi-list-ol"></i>Full Rankings</div>
+    <span style="font-size:12px;color:var(--text-m)">{{ total }} total leads</span>
+  </div>
+  <div class="card-body" style="padding:0;overflow-x:auto">
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:56px;text-align:center">Rank</th>
+            <th>Business Name</th>
+            <th>Business Type</th>
+            <th>Location</th>
+            <th>Score</th>
+            <th>Priority</th>
+            <th>Recommendation</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for lead in predictions %}
+        <tr data-lead-id="{{ lead.id }}">
+          <td style="text-align:center;padding-left:8px">
+            {% if loop.index == 1 %}<span style="font-size:18px">🥇</span>
+            {% elif loop.index == 2 %}<span style="font-size:18px">🥈</span>
+            {% elif loop.index == 3 %}<span style="font-size:18px">🥉</span>
+            {% else %}<span style="font-weight:700;color:var(--text-m)">{{ loop.index }}</span>{% endif %}
+          </td>
+          <td>
+            <a href="{{ url_for('lead_detail', lead_id=lead.id) }}" style="font-weight:700;color:var(--text)">{{ lead.business_name }}</a>
+            {% if lead.contact_person %}<div style="font-size:11.5px;color:var(--text-m)">{{ lead.contact_person }}</div>{% endif %}
+          </td>
+          <td style="color:var(--text-m);font-size:13px">{{ lead.business_type or '—' }}</td>
+          <td style="color:var(--text-m);font-size:13px">{{ lead.location or '—' }}</td>
+          <td>
+            <div class="score-cell {% if lead.score>=80 %}s-high{% elif lead.score>=60 %}s-med{% else %}s-low{% endif %}">
+              <div class="score-num">{{ lead.score|round(1) }}%</div>
+              <div class="score-bar"><div class="score-fill" style="width:{{ lead.score }}%"></div></div>
+            </div>
+          </td>
+          <td class="priority-cell">
+            {% if lead.priority=='High' %}<span class="badge badge-high">🔴 High</span>
+            {% elif lead.priority=='Medium' %}<span class="badge badge-medium">🟡 Medium</span>
+            {% else %}<span class="badge badge-low">🔵 Low</span>{% endif %}
+          </td>
+          <td style="font-size:12.5px;color:var(--text-m);max-width:160px">{{ lead.recommendation }}</td>
+          <td>
+            <div class="d-flex gap-1 flex-wrap">
+              {% if lead.phone_number %}<a href="tel:{{ lead.phone_number }}" class="chip chip-call" title="Call"><i class="bi bi-telephone-fill"></i></a>{% endif %}
+              {% if lead.whatsapp_number or lead.phone_number %}<a href="{{ build_whatsapp_link(lead.whatsapp_number or lead.phone_number) }}" target="_blank" class="chip chip-wa" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>{% endif %}
+              <a href="{{ url_for('lead_detail', lead_id=lead.id) }}" class="chip chip-crm" title="CRM View"><i class="bi bi-eye-fill"></i>CRM</a>
+              <button class="chip chip-edit" onclick="openEditModal({{ lead.id }})" title="Edit"><i class="bi bi-pencil-fill"></i></button>
+              <button class="chip chip-delete" onclick="openDeleteModal({{ lead.id }}, this.closest('tr'))" title="Delete"><i class="bi bi-trash3-fill"></i></button>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8"><div class="empty"><div class="empty-icon"><i class="bi bi-trophy"></i></div><div class="empty-title">No leads yet</div><div class="empty-sub"><a href="{{ url_for('upload') }}">Upload a file</a></div></div></td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

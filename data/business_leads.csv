@@ -1,0 +1,601 @@
+Business_Name,Business_Type,Company_Size,Location,Has_Website,Has_Facebook,Has_Instagram,Google_Rating,Google_Reviews,Running_Ads,Previous_Interaction,Online_Engagement,Converted
+Business_1,Hotel,Small,Erode,1,0,0,2.6,100,0,2,0,0
+Business_2,Education,Small,Vellore,0,0,1,3.5,2,1,0,0,0
+Business_3,Jewelry,Large,Tirunelveli,1,1,1,4.2,29,0,3,2,1
+Business_4,Retail Store,Large,Tirunelveli,1,1,0,3.5,10,1,1,1,1
+Business_5,Healthcare,Medium,Coimbatore,1,1,1,4.0,127,0,0,0,1
+Business_6,Retail Store,Large,Salem,1,1,1,3.2,17,0,0,2,0
+Business_7,Restaurant,Large,Madurai,1,1,1,2.7,22,0,2,3,1
+Business_8,Hotel,Medium,Erode,1,1,0,3.9,24,1,2,3,1
+Business_9,Hotel,Large,Tirunelveli,0,1,0,3.6,11,1,1,2,1
+Business_10,Hotel,Small,Tiruchirappalli,1,1,1,4.7,48,0,0,2,1
+Business_11,Food & Beverage,Medium,Tirunelveli,1,1,0,3.1,27,1,2,0,0
+Business_12,Education,Small,Madurai,0,0,0,3.0,40,0,0,1,0
+Business_13,Food & Beverage,Medium,Tirunelveli,1,1,0,2.6,47,0,0,1,0
+Business_14,Retail Store,Small,Vellore,0,1,1,3.1,65,0,1,3,1
+Business_15,Automobile,Large,Chennai,0,1,1,4.6,19,0,2,4,1
+Business_16,Gym,Small,Erode,0,1,0,3.4,6,1,2,1,1
+Business_17,Food & Beverage,Medium,Dindigul,1,0,1,4.9,40,1,0,1,1
+Business_18,Healthcare,Medium,Erode,1,1,1,4.5,55,0,0,5,1
+Business_19,Gym,Small,Coimbatore,0,1,1,4.1,12,1,0,1,1
+Business_20,Hotel,Large,Chennai,0,1,1,4.1,14,0,3,2,1
+Business_21,Salon,Large,Coimbatore,0,1,1,4.7,13,0,1,3,0
+Business_22,Real Estate,Large,Dindigul,1,1,1,3.9,196,0,0,0,1
+Business_23,Restaurant,Large,Coimbatore,1,1,1,3.9,5,0,3,0,1
+Business_24,Restaurant,Small,Dindigul,1,1,0,4.5,83,1,3,2,1
+Business_25,Gym,Small,Tiruchirappalli,1,1,1,4.7,20,0,0,2,1
+Business_26,Jewelry,Small,Vellore,1,0,0,4.6,22,0,1,3,1
+Business_27,Food & Beverage,Small,Tirunelveli,0,0,1,3.9,50,1,3,2,1
+Business_28,IT Services,Medium,Tirunelveli,0,0,0,3.6,58,0,3,2,1
+Business_29,Jewelry,Medium,Dindigul,1,0,1,4.3,40,0,1,1,1
+Business_30,Gym,Small,Salem,0,1,1,2.9,0,1,2,1,1
+Business_31,Jewelry,Medium,Salem,0,1,1,2.6,23,0,1,4,0
+Business_32,Salon,Large,Coimbatore,0,1,1,3.9,24,0,1,2,1
+Business_33,Education,Large,Chennai,1,1,0,2.7,5,0,0,3,0
+Business_34,Pharmacy,Medium,Coimbatore,0,1,1,3.4,137,0,1,5,1
+Business_35,Healthcare,Medium,Salem,1,1,1,3.5,23,1,0,5,1
+Business_36,Textile,Large,Dindigul,0,1,1,3.7,24,0,0,0,0
+Business_37,Textile,Small,Madurai,0,1,1,4.9,42,0,1,1,1
+Business_38,Healthcare,Small,Tirunelveli,1,0,1,4.9,275,0,2,2,1
+Business_39,Automobile,Medium,Dindigul,1,1,0,2.7,60,0,2,3,1
+Business_40,Hotel,Small,Tiruchirappalli,0,1,0,3.4,61,0,0,2,0
+Business_41,Textile,Small,Coimbatore,1,0,0,2.8,52,1,1,5,1
+Business_42,Salon,Small,Vellore,1,1,1,3.9,19,0,3,5,1
+Business_43,Healthcare,Large,Madurai,1,1,1,4.2,30,0,1,5,1
+Business_44,Salon,Medium,Tiruchirappalli,1,1,1,2.7,183,1,1,2,1
+Business_45,Restaurant,Small,Tiruchirappalli,1,0,0,2.7,141,0,1,5,1
+Business_46,Salon,Small,Vellore,1,1,0,4.0,23,1,2,4,1
+Business_47,Retail Store,Small,Madurai,0,0,0,4.2,38,1,3,2,1
+Business_48,IT Services,Small,Salem,1,0,1,4.0,12,0,1,1,1
+Business_49,Salon,Large,Coimbatore,1,1,0,4.5,172,0,2,2,1
+Business_50,Education,Small,Coimbatore,1,1,1,5.0,46,0,1,0,1
+Business_51,Retail Store,Small,Vellore,1,1,0,3.8,59,1,1,4,1
+Business_52,Retail Store,Small,Madurai,1,1,1,3.5,59,0,1,2,1
+Business_53,IT Services,Large,Coimbatore,1,0,1,3.4,21,0,1,2,1
+Business_54,Restaurant,Medium,Dindigul,0,1,1,3.8,8,0,0,4,0
+Business_55,Salon,Small,Madurai,0,0,0,3.7,48,0,1,3,0
+Business_56,Jewelry,Large,Coimbatore,1,1,0,3.2,23,0,0,1,0
+Business_57,Pharmacy,Medium,Dindigul,1,1,1,4.5,34,0,1,2,1
+Business_58,IT Services,Medium,Dindigul,0,1,1,3.1,34,0,3,0,1
+Business_59,Education,Medium,Vellore,0,0,0,3.2,9,1,0,2,0
+Business_60,Real Estate,Medium,Tiruchirappalli,1,1,1,3.1,9,0,3,2,1
+Business_61,Salon,Medium,Madurai,1,0,1,4.3,11,1,1,3,1
+Business_62,Jewelry,Large,Tiruchirappalli,0,1,0,3.6,39,0,0,3,0
+Business_63,Healthcare,Small,Salem,0,0,0,4.0,79,0,2,3,1
+Business_64,Automobile,Small,Coimbatore,0,0,1,3.9,92,0,2,1,1
+Business_65,Jewelry,Large,Salem,0,0,1,4.8,19,0,1,2,1
+Business_66,Textile,Medium,Chennai,1,1,0,4.7,24,0,3,3,1
+Business_67,IT Services,Medium,Vellore,0,1,1,2.9,105,0,2,2,1
+Business_68,Restaurant,Medium,Tiruchirappalli,1,1,1,3.4,86,0,2,0,1
+Business_69,Salon,Large,Erode,0,0,1,4.3,51,0,1,1,0
+Business_70,Pharmacy,Medium,Vellore,1,1,1,2.9,44,0,1,0,0
+Business_71,Food & Beverage,Large,Tiruchirappalli,1,1,0,4.1,73,0,0,0,0
+Business_72,Healthcare,Medium,Tirunelveli,1,1,1,4.0,25,0,0,4,1
+Business_73,Education,Medium,Dindigul,0,1,1,4.8,31,0,3,2,1
+Business_74,Healthcare,Medium,Salem,1,1,1,4.1,0,0,0,5,1
+Business_75,Restaurant,Medium,Vellore,0,1,1,4.0,3,1,0,4,1
+Business_76,Textile,Small,Erode,1,0,1,3.8,38,0,1,3,1
+Business_77,Healthcare,Small,Erode,1,1,0,3.2,51,0,0,0,0
+Business_78,Restaurant,Small,Tirunelveli,0,0,1,4.0,20,0,2,2,1
+Business_79,Salon,Medium,Madurai,0,1,1,4.6,25,0,0,1,0
+Business_80,Retail Store,Small,Salem,0,0,0,4.0,15,0,1,2,1
+Business_81,Retail Store,Small,Madurai,1,1,0,4.7,33,1,2,2,1
+Business_82,Hotel,Small,Vellore,1,1,0,4.8,58,0,2,2,1
+Business_83,Pharmacy,Small,Vellore,0,1,0,4.3,5,0,0,1,0
+Business_84,Textile,Small,Salem,0,1,0,3.5,36,0,0,3,0
+Business_85,IT Services,Small,Tiruchirappalli,1,0,1,3.6,123,1,1,5,1
+Business_86,Real Estate,Small,Erode,0,0,0,4.0,2,0,1,1,0
+Business_87,Pharmacy,Medium,Salem,0,1,0,4.3,45,0,0,0,0
+Business_88,Restaurant,Small,Chennai,1,1,0,3.9,103,1,2,3,1
+Business_89,Real Estate,Medium,Erode,0,1,0,5.0,144,0,2,5,1
+Business_90,Pharmacy,Large,Salem,1,0,0,3.6,79,1,0,2,1
+Business_91,Automobile,Medium,Tirunelveli,0,1,0,2.8,4,0,0,3,0
+Business_92,Restaurant,Small,Vellore,0,1,1,4.0,13,0,2,0,0
+Business_93,Hotel,Small,Coimbatore,1,1,1,3.4,72,0,1,3,1
+Business_94,Hotel,Small,Chennai,0,0,0,3.2,17,0,0,0,0
+Business_95,Jewelry,Large,Dindigul,0,1,0,4.9,79,0,1,5,1
+Business_96,Jewelry,Small,Coimbatore,0,1,0,4.9,52,0,1,1,1
+Business_97,Retail Store,Small,Dindigul,0,1,0,2.6,173,1,3,5,1
+Business_98,Retail Store,Medium,Chennai,0,1,0,3.1,38,0,1,0,0
+Business_99,Gym,Large,Dindigul,0,1,0,3.3,134,1,0,1,1
+Business_100,Education,Small,Salem,1,0,1,3.8,118,0,1,2,1
+Business_101,Textile,Small,Chennai,1,1,1,4.6,100,1,2,3,1
+Business_102,Real Estate,Large,Salem,1,1,0,4.6,6,0,2,0,1
+Business_103,Healthcare,Medium,Tirunelveli,0,0,0,3.9,6,0,0,4,0
+Business_104,Hotel,Medium,Dindigul,1,1,1,4.8,5,1,1,0,1
+Business_105,Automobile,Small,Vellore,1,1,0,2.7,95,1,1,2,1
+Business_106,Food & Beverage,Large,Chennai,0,1,1,4.2,29,0,3,2,1
+Business_107,Textile,Small,Tirunelveli,1,1,0,4.6,74,0,0,4,1
+Business_108,Education,Large,Tiruchirappalli,0,0,1,3.5,112,0,0,0,0
+Business_109,Gym,Medium,Erode,0,0,0,2.9,30,0,0,3,0
+Business_110,Pharmacy,Large,Tiruchirappalli,1,1,0,2.8,57,0,0,2,0
+Business_111,Real Estate,Medium,Salem,0,1,0,3.6,0,0,0,2,0
+Business_112,Textile,Small,Chennai,1,1,1,4.4,7,0,1,0,1
+Business_113,Real Estate,Medium,Tiruchirappalli,0,1,1,2.7,38,1,0,4,0
+Business_114,Real Estate,Large,Coimbatore,1,0,1,4.9,6,1,1,3,1
+Business_115,Gym,Medium,Erode,1,1,1,4.0,33,0,1,2,1
+Business_116,Gym,Medium,Coimbatore,0,0,0,4.7,12,1,0,0,1
+Business_117,Hotel,Small,Tirunelveli,0,0,0,4.1,20,0,1,0,0
+Business_118,Real Estate,Large,Chennai,1,0,1,3.5,93,0,2,3,1
+Business_119,Food & Beverage,Medium,Chennai,1,1,0,3.5,46,0,2,3,1
+Business_120,Retail Store,Small,Chennai,0,1,1,2.9,13,1,0,4,0
+Business_121,Textile,Small,Vellore,1,1,1,3.4,44,0,0,5,1
+Business_122,Restaurant,Small,Tirunelveli,1,0,0,2.9,36,0,2,2,0
+Business_123,Healthcare,Large,Chennai,0,1,0,4.0,22,0,2,3,1
+Business_124,Real Estate,Large,Tiruchirappalli,0,0,1,4.8,2,0,1,5,1
+Business_125,Education,Small,Chennai,1,1,0,3.7,57,0,0,5,1
+Business_126,Automobile,Medium,Tirunelveli,1,0,0,3.3,60,0,1,5,1
+Business_127,Restaurant,Large,Erode,0,0,1,3.1,54,1,0,0,0
+Business_128,Salon,Small,Erode,1,1,1,4.9,87,0,1,1,1
+Business_129,Retail Store,Medium,Vellore,0,1,1,4.4,4,0,0,3,1
+Business_130,Textile,Small,Tirunelveli,1,1,0,3.9,0,0,0,1,0
+Business_131,Education,Large,Dindigul,1,1,0,2.5,44,0,1,3,1
+Business_132,Salon,Medium,Vellore,1,1,0,2.9,37,0,1,1,0
+Business_133,Hotel,Medium,Coimbatore,1,1,1,3.6,113,0,3,3,1
+Business_134,Textile,Medium,Madurai,0,1,0,3.2,18,1,1,1,0
+Business_135,Healthcare,Medium,Coimbatore,0,1,1,3.8,6,1,2,0,1
+Business_136,Textile,Medium,Erode,1,1,1,3.9,2,0,3,3,1
+Business_137,Real Estate,Small,Vellore,1,1,1,2.9,22,1,2,2,1
+Business_138,Salon,Large,Tiruchirappalli,1,1,0,4.1,30,0,0,3,0
+Business_139,Retail Store,Small,Tirunelveli,1,0,0,3.1,11,0,0,3,0
+Business_140,Retail Store,Large,Vellore,1,1,0,3.4,85,0,0,5,1
+Business_141,Textile,Medium,Tiruchirappalli,0,1,0,3.3,12,0,0,2,0
+Business_142,Real Estate,Medium,Madurai,1,1,0,4.2,256,0,1,3,1
+Business_143,Jewelry,Medium,Tiruchirappalli,1,1,1,2.9,26,0,2,0,0
+Business_144,Hotel,Large,Erode,0,1,1,3.1,55,0,0,3,0
+Business_145,Restaurant,Small,Vellore,0,0,0,3.1,20,0,0,1,0
+Business_146,Jewelry,Large,Tiruchirappalli,1,0,1,3.9,41,0,1,1,1
+Business_147,Real Estate,Medium,Madurai,1,1,1,2.9,11,1,0,0,1
+Business_148,Jewelry,Medium,Dindigul,1,1,0,4.0,7,1,2,1,1
+Business_149,IT Services,Small,Vellore,0,1,0,2.6,7,1,1,5,0
+Business_150,Jewelry,Medium,Vellore,0,0,1,3.4,24,0,0,1,0
+Business_151,Jewelry,Large,Coimbatore,0,1,1,3.1,7,0,0,0,0
+Business_152,Healthcare,Large,Erode,1,1,0,4.1,37,0,0,4,1
+Business_153,Jewelry,Small,Madurai,0,1,1,4.3,73,0,1,2,1
+Business_154,Hotel,Small,Chennai,0,1,1,3.0,3,0,0,1,0
+Business_155,Automobile,Large,Salem,1,0,0,2.9,19,1,1,1,0
+Business_156,Education,Medium,Chennai,1,1,0,4.2,28,0,2,0,0
+Business_157,Food & Beverage,Small,Tirunelveli,1,1,1,4.0,3,0,0,3,1
+Business_158,Textile,Small,Tirunelveli,1,0,0,2.5,156,1,0,1,1
+Business_159,Automobile,Large,Madurai,1,0,0,2.7,53,1,0,0,1
+Business_160,Gym,Small,Coimbatore,1,0,0,3.2,3,1,1,4,1
+Business_161,Pharmacy,Small,Tiruchirappalli,0,1,1,4.0,68,1,1,0,1
+Business_162,Hotel,Small,Dindigul,0,1,0,2.9,15,1,1,2,1
+Business_163,Restaurant,Small,Madurai,1,1,1,3.1,39,0,0,5,1
+Business_164,Hotel,Large,Vellore,1,0,1,4.3,5,0,0,5,1
+Business_165,IT Services,Large,Erode,0,1,1,4.4,47,0,0,0,1
+Business_166,Education,Large,Erode,1,0,0,4.3,240,0,1,4,1
+Business_167,Automobile,Small,Salem,1,1,0,3.4,76,0,0,3,0
+Business_168,IT Services,Large,Tirunelveli,1,1,0,3.5,51,1,0,0,0
+Business_169,Real Estate,Small,Vellore,1,0,1,3.4,79,0,1,2,1
+Business_170,Pharmacy,Large,Tiruchirappalli,1,1,1,4.5,15,1,1,0,1
+Business_171,Real Estate,Small,Vellore,0,1,1,3.4,6,1,0,1,1
+Business_172,Real Estate,Small,Chennai,1,1,1,2.8,26,1,0,2,1
+Business_173,Education,Small,Tiruchirappalli,0,1,0,2.6,89,0,1,1,0
+Business_174,Textile,Small,Tiruchirappalli,1,1,0,2.8,4,1,1,2,1
+Business_175,Gym,Medium,Dindigul,0,1,0,4.4,53,1,0,0,0
+Business_176,IT Services,Large,Erode,1,1,0,4.6,15,0,2,0,1
+Business_177,Retail Store,Medium,Dindigul,0,1,1,2.7,13,1,1,0,0
+Business_178,Pharmacy,Medium,Dindigul,1,1,0,4.3,10,0,0,5,1
+Business_179,Food & Beverage,Small,Dindigul,0,1,0,2.7,57,0,3,1,1
+Business_180,Hotel,Medium,Chennai,1,0,0,3.7,9,1,2,3,1
+Business_181,Retail Store,Large,Tirunelveli,1,0,1,4.5,30,0,2,1,1
+Business_182,Healthcare,Medium,Tiruchirappalli,1,0,1,4.7,102,0,1,5,1
+Business_183,Pharmacy,Small,Coimbatore,0,1,1,3.8,34,0,1,4,1
+Business_184,IT Services,Large,Erode,0,0,0,4.4,16,0,1,0,0
+Business_185,Jewelry,Medium,Tiruchirappalli,1,0,1,3.4,113,0,1,2,1
+Business_186,Food & Beverage,Large,Salem,1,1,0,4.7,81,0,3,2,1
+Business_187,Hotel,Small,Salem,1,1,1,4.9,53,0,1,0,1
+Business_188,IT Services,Small,Dindigul,1,1,1,3.3,31,1,1,1,1
+Business_189,Retail Store,Medium,Madurai,1,1,0,2.8,4,1,1,5,1
+Business_190,Automobile,Small,Tirunelveli,1,1,1,3.7,193,0,0,3,1
+Business_191,Retail Store,Large,Erode,0,1,0,4.1,239,0,0,1,0
+Business_192,Education,Large,Dindigul,0,1,1,4.7,72,1,1,1,1
+Business_193,Restaurant,Medium,Tirunelveli,0,1,0,3.1,24,0,1,4,0
+Business_194,Salon,Medium,Vellore,0,1,0,4.8,70,1,0,5,1
+Business_195,Gym,Large,Tirunelveli,1,1,0,3.0,6,0,0,0,0
+Business_196,Jewelry,Large,Salem,0,0,1,2.6,116,1,1,2,1
+Business_197,Gym,Large,Tirunelveli,1,1,0,3.6,15,1,1,3,1
+Business_198,Food & Beverage,Small,Salem,0,1,1,4.6,105,0,1,2,1
+Business_199,Food & Beverage,Medium,Dindigul,0,0,0,4.9,29,1,1,3,1
+Business_200,Food & Beverage,Small,Madurai,1,1,1,4.4,35,0,0,1,1
+Business_201,Restaurant,Small,Vellore,0,0,0,4.9,20,0,0,3,0
+Business_202,Textile,Small,Vellore,1,0,1,4.6,16,0,1,1,1
+Business_203,Pharmacy,Large,Vellore,1,1,0,4.0,6,0,1,4,1
+Business_204,IT Services,Large,Chennai,0,1,1,4.2,14,0,0,3,1
+Business_205,Food & Beverage,Medium,Salem,0,1,0,3.1,3,0,1,0,0
+Business_206,Retail Store,Small,Madurai,1,1,1,3.5,19,1,1,3,1
+Business_207,Pharmacy,Medium,Madurai,1,0,1,4.8,47,1,2,0,1
+Business_208,Restaurant,Small,Madurai,1,0,0,4.8,82,0,1,4,1
+Business_209,Real Estate,Small,Vellore,1,1,0,3.9,98,0,0,1,1
+Business_210,Gym,Large,Tirunelveli,0,1,0,4.0,61,0,0,0,0
+Business_211,Education,Large,Tiruchirappalli,0,1,1,3.3,36,0,0,1,0
+Business_212,Restaurant,Medium,Salem,1,1,1,3.9,5,0,3,1,1
+Business_213,Salon,Large,Madurai,1,1,0,2.6,24,0,0,3,0
+Business_214,Education,Medium,Salem,1,1,1,4.0,87,1,0,5,1
+Business_215,Healthcare,Small,Vellore,1,0,1,3.9,71,1,1,1,1
+Business_216,Restaurant,Small,Salem,1,1,0,4.0,7,0,1,2,1
+Business_217,IT Services,Small,Chennai,1,1,0,4.5,30,1,0,4,1
+Business_218,Automobile,Small,Coimbatore,1,1,1,2.8,78,0,2,1,1
+Business_219,Jewelry,Medium,Vellore,0,1,1,3.7,99,0,0,1,1
+Business_220,Automobile,Large,Dindigul,0,1,1,3.6,29,0,1,4,1
+Business_221,IT Services,Large,Dindigul,0,0,1,3.2,13,0,0,0,0
+Business_222,Real Estate,Small,Vellore,1,1,0,3.2,22,1,0,1,1
+Business_223,Gym,Medium,Madurai,1,1,1,3.2,0,1,2,3,1
+Business_224,Education,Small,Chennai,1,1,0,3.7,4,0,1,0,0
+Business_225,IT Services,Large,Coimbatore,0,0,1,4.2,5,1,0,2,1
+Business_226,Salon,Large,Coimbatore,0,1,1,3.5,118,0,1,1,0
+Business_227,Gym,Medium,Salem,0,0,0,4.4,10,1,2,2,1
+Business_228,Healthcare,Medium,Coimbatore,1,1,1,3.9,36,0,2,1,1
+Business_229,Hotel,Large,Coimbatore,0,1,0,4.4,19,0,1,0,1
+Business_230,Hotel,Medium,Erode,0,0,1,3.3,5,0,0,4,0
+Business_231,Food & Beverage,Medium,Madurai,1,1,0,4.9,4,0,1,1,1
+Business_232,Pharmacy,Large,Tirunelveli,0,1,0,3.2,6,0,3,1,1
+Business_233,Healthcare,Large,Madurai,1,0,0,4.9,34,0,1,1,0
+Business_234,Food & Beverage,Large,Dindigul,0,1,0,4.3,23,1,2,3,1
+Business_235,Healthcare,Small,Tirunelveli,1,0,0,4.1,67,0,1,1,0
+Business_236,Healthcare,Small,Madurai,1,1,1,3.9,5,0,0,5,1
+Business_237,Retail Store,Medium,Chennai,0,1,0,3.5,37,0,0,2,0
+Business_238,Real Estate,Small,Tiruchirappalli,1,0,0,2.8,97,0,0,1,0
+Business_239,Gym,Medium,Salem,0,0,0,4.4,36,0,0,0,0
+Business_240,Hotel,Large,Madurai,0,1,1,4.5,30,0,0,0,0
+Business_241,Gym,Small,Coimbatore,1,1,0,4.2,43,1,0,2,1
+Business_242,Food & Beverage,Medium,Dindigul,0,1,1,4.7,93,0,0,5,1
+Business_243,Salon,Large,Chennai,0,1,0,3.7,110,1,0,0,0
+Business_244,Retail Store,Medium,Coimbatore,0,1,1,2.7,16,1,1,2,1
+Business_245,Textile,Large,Madurai,0,1,0,2.6,92,1,2,4,1
+Business_246,Automobile,Small,Dindigul,1,0,0,2.5,0,1,2,1,1
+Business_247,Restaurant,Large,Salem,1,1,0,4.6,74,0,0,2,1
+Business_248,Food & Beverage,Small,Salem,0,1,1,3.1,50,0,0,4,1
+Business_249,Salon,Large,Vellore,1,0,0,4.2,6,0,0,5,1
+Business_250,Healthcare,Small,Madurai,0,1,0,4.1,244,0,1,2,1
+Business_251,Restaurant,Medium,Chennai,0,1,0,3.8,12,0,0,0,0
+Business_252,Textile,Small,Erode,1,1,1,3.2,21,1,3,4,1
+Business_253,Education,Medium,Tiruchirappalli,1,1,1,3.0,14,0,1,0,0
+Business_254,Pharmacy,Large,Madurai,1,1,1,4.6,20,0,2,3,1
+Business_255,IT Services,Medium,Dindigul,1,0,0,4.8,24,0,1,2,1
+Business_256,Gym,Medium,Erode,0,1,0,3.1,0,1,3,1,1
+Business_257,Healthcare,Large,Dindigul,1,1,0,3.3,62,1,0,1,1
+Business_258,Restaurant,Large,Tirunelveli,1,1,0,4.5,43,1,0,1,1
+Business_259,Healthcare,Large,Dindigul,0,1,1,4.3,9,1,1,0,1
+Business_260,Pharmacy,Large,Dindigul,0,1,0,3.4,20,1,2,3,1
+Business_261,Food & Beverage,Large,Tirunelveli,1,1,0,3.8,24,1,0,3,1
+Business_262,Restaurant,Medium,Coimbatore,1,0,1,4.5,39,1,0,2,1
+Business_263,Automobile,Medium,Erode,0,1,1,3.5,7,1,0,1,1
+Business_264,IT Services,Small,Salem,0,1,1,4.6,200,0,0,0,1
+Business_265,Restaurant,Small,Salem,0,1,1,3.3,65,0,0,3,0
+Business_266,IT Services,Medium,Salem,0,0,0,5.0,76,1,0,3,1
+Business_267,Real Estate,Small,Erode,1,1,1,4.8,0,0,3,0,1
+Business_268,Gym,Small,Coimbatore,1,1,0,3.5,15,0,1,1,1
+Business_269,Food & Beverage,Medium,Vellore,1,1,0,2.7,151,0,0,2,1
+Business_270,Jewelry,Small,Coimbatore,1,1,1,3.6,55,0,1,1,1
+Business_271,Retail Store,Small,Tiruchirappalli,1,0,0,4.9,66,1,0,2,1
+Business_272,Food & Beverage,Small,Chennai,0,1,1,4.8,12,1,1,3,1
+Business_273,Real Estate,Medium,Chennai,1,1,0,4.7,4,1,2,4,1
+Business_274,IT Services,Small,Dindigul,1,1,0,4.1,85,0,3,0,1
+Business_275,Restaurant,Small,Salem,0,1,0,3.6,12,0,1,1,0
+Business_276,IT Services,Large,Erode,0,1,1,4.3,36,0,0,5,1
+Business_277,Real Estate,Large,Dindigul,0,1,1,4.6,1,1,1,4,1
+Business_278,Salon,Medium,Salem,1,1,1,4.5,45,0,1,2,1
+Business_279,Automobile,Medium,Erode,1,0,1,3.5,53,0,0,0,0
+Business_280,Textile,Large,Tiruchirappalli,1,1,0,4.8,29,0,0,3,1
+Business_281,Pharmacy,Small,Tirunelveli,0,1,1,4.1,23,0,0,1,0
+Business_282,Gym,Medium,Salem,1,1,1,4.4,28,0,0,3,1
+Business_283,Textile,Medium,Tiruchirappalli,0,0,0,2.5,63,1,1,0,0
+Business_284,Food & Beverage,Large,Tiruchirappalli,0,0,0,2.9,13,0,0,3,0
+Business_285,Salon,Large,Dindigul,1,1,1,4.2,60,0,1,2,1
+Business_286,Textile,Small,Salem,0,1,0,4.2,11,0,2,1,1
+Business_287,Restaurant,Large,Salem,1,1,1,4.2,26,1,0,3,1
+Business_288,Gym,Small,Dindigul,1,0,0,3.2,37,0,2,2,1
+Business_289,IT Services,Large,Salem,1,1,0,3.2,11,0,1,0,0
+Business_290,Healthcare,Small,Chennai,0,1,1,3.6,293,0,0,1,1
+Business_291,Real Estate,Medium,Erode,0,1,0,4.3,53,1,0,1,1
+Business_292,Food & Beverage,Large,Coimbatore,1,1,0,4.4,43,1,2,4,1
+Business_293,Pharmacy,Small,Madurai,1,1,1,2.9,10,1,2,5,1
+Business_294,Pharmacy,Medium,Salem,1,1,0,3.5,62,0,1,0,1
+Business_295,Textile,Large,Coimbatore,1,1,1,3.0,4,0,0,4,1
+Business_296,Jewelry,Medium,Dindigul,0,1,1,3.3,15,0,1,1,0
+Business_297,Healthcare,Large,Vellore,0,1,1,3.7,204,1,2,3,1
+Business_298,Education,Large,Vellore,0,1,0,3.9,1,0,0,4,0
+Business_299,Automobile,Large,Tirunelveli,1,1,1,3.1,42,0,0,5,1
+Business_300,Textile,Medium,Madurai,1,0,0,3.5,6,0,0,3,0
+Business_301,Automobile,Medium,Salem,0,0,1,4.1,71,0,2,3,1
+Business_302,Education,Small,Madurai,1,1,1,3.6,61,0,0,2,1
+Business_303,Salon,Large,Coimbatore,0,1,0,5.0,198,0,2,3,1
+Business_304,Automobile,Small,Coimbatore,0,1,0,4.8,49,0,1,5,1
+Business_305,Real Estate,Medium,Vellore,0,1,1,2.9,61,0,1,4,1
+Business_306,Automobile,Large,Erode,1,1,1,3.7,25,0,1,1,1
+Business_307,Healthcare,Medium,Erode,0,1,1,2.7,13,1,1,1,1
+Business_308,Textile,Large,Erode,0,1,0,4.5,294,0,2,3,1
+Business_309,Hotel,Small,Erode,1,1,0,3.4,28,0,1,4,1
+Business_310,Retail Store,Medium,Tirunelveli,0,0,0,3.2,5,0,0,5,0
+Business_311,Jewelry,Small,Erode,0,0,0,3.0,49,0,0,4,0
+Business_312,Textile,Small,Vellore,1,1,0,5.0,15,0,2,3,1
+Business_313,Jewelry,Medium,Salem,1,1,0,3.3,0,0,2,2,1
+Business_314,Hotel,Medium,Salem,1,1,1,3.9,55,1,2,1,1
+Business_315,Hotel,Large,Chennai,1,1,0,3.8,31,0,1,3,1
+Business_316,Retail Store,Large,Tirunelveli,1,1,0,3.0,151,0,1,2,1
+Business_317,Pharmacy,Medium,Vellore,0,1,0,4.2,7,0,0,1,0
+Business_318,Retail Store,Medium,Vellore,1,1,0,3.4,79,0,0,2,0
+Business_319,Textile,Large,Salem,0,1,0,3.0,103,0,0,0,0
+Business_320,Healthcare,Small,Chennai,0,1,0,2.7,33,1,0,1,0
+Business_321,Salon,Large,Tirunelveli,0,1,1,4.0,71,0,2,5,1
+Business_322,Retail Store,Small,Salem,1,0,1,3.1,55,0,2,0,0
+Business_323,Healthcare,Medium,Chennai,1,1,1,4.5,70,0,0,2,1
+Business_324,Salon,Large,Chennai,1,0,0,3.9,52,0,1,4,1
+Business_325,Salon,Large,Erode,0,0,0,4.6,37,1,0,1,1
+Business_326,Food & Beverage,Large,Chennai,1,0,0,4.0,45,0,0,5,1
+Business_327,Healthcare,Medium,Tiruchirappalli,1,1,0,3.6,79,0,0,1,0
+Business_328,Food & Beverage,Medium,Tiruchirappalli,0,0,0,4.3,15,0,1,5,1
+Business_329,IT Services,Medium,Erode,1,1,1,4.4,43,1,2,3,1
+Business_330,Pharmacy,Large,Coimbatore,1,1,1,3.2,17,0,1,3,1
+Business_331,IT Services,Medium,Salem,1,1,0,4.3,37,0,1,1,0
+Business_332,Education,Small,Salem,0,0,0,2.5,43,0,2,2,1
+Business_333,IT Services,Medium,Dindigul,1,0,0,4.4,5,0,0,0,0
+Business_334,Automobile,Medium,Chennai,1,1,1,3.1,103,1,2,2,1
+Business_335,Textile,Medium,Dindigul,0,1,0,2.9,6,0,1,1,0
+Business_336,Gym,Large,Vellore,1,1,0,4.7,78,0,0,2,1
+Business_337,Textile,Small,Vellore,1,1,1,3.1,23,1,2,1,1
+Business_338,IT Services,Medium,Salem,1,1,1,2.6,32,0,0,3,0
+Business_339,Retail Store,Small,Dindigul,1,0,0,2.8,47,1,1,0,1
+Business_340,Pharmacy,Small,Chennai,1,1,0,4.4,37,0,0,1,0
+Business_341,Jewelry,Large,Tiruchirappalli,1,0,1,3.9,13,0,2,5,1
+Business_342,Salon,Large,Tirunelveli,1,1,0,4.4,37,0,1,3,1
+Business_343,Automobile,Medium,Tirunelveli,1,1,1,3.6,23,1,0,4,1
+Business_344,Education,Medium,Tiruchirappalli,0,1,1,4.6,62,0,0,1,0
+Business_345,IT Services,Small,Vellore,1,1,0,3.5,48,0,2,5,1
+Business_346,Retail Store,Small,Dindigul,0,0,1,3.5,34,1,2,0,0
+Business_347,Salon,Large,Dindigul,1,1,1,3.4,81,0,0,1,1
+Business_348,Education,Small,Vellore,1,0,0,4.7,130,0,0,0,0
+Business_349,Restaurant,Large,Coimbatore,1,1,1,4.5,18,0,1,1,1
+Business_350,Pharmacy,Large,Erode,1,1,1,2.6,27,1,2,1,1
+Business_351,Salon,Small,Erode,1,0,0,3.3,102,0,0,3,0
+Business_352,Education,Small,Madurai,1,1,1,3.0,11,0,3,2,1
+Business_353,Gym,Medium,Tiruchirappalli,1,0,0,4.6,43,0,2,1,1
+Business_354,Gym,Large,Madurai,1,0,1,4.6,55,1,0,0,1
+Business_355,Jewelry,Large,Salem,0,0,1,2.6,29,0,0,0,0
+Business_356,Education,Small,Madurai,1,1,0,3.6,48,0,1,3,1
+Business_357,Hotel,Small,Erode,1,1,1,2.5,85,0,2,5,1
+Business_358,Pharmacy,Large,Coimbatore,1,1,0,3.2,4,1,0,0,0
+Business_359,Automobile,Small,Vellore,1,1,1,3.6,16,1,0,3,1
+Business_360,Gym,Medium,Salem,1,0,0,4.3,6,1,0,2,1
+Business_361,Food & Beverage,Small,Dindigul,1,1,1,3.7,75,0,2,2,1
+Business_362,Retail Store,Small,Salem,1,1,1,2.7,4,0,0,5,1
+Business_363,Food & Beverage,Medium,Erode,1,1,1,4.5,259,0,0,4,1
+Business_364,Hotel,Small,Salem,1,1,1,2.5,65,0,1,2,1
+Business_365,Hotel,Medium,Chennai,1,1,1,2.8,25,1,2,0,1
+Business_366,Real Estate,Medium,Tirunelveli,1,1,1,4.7,40,1,0,3,1
+Business_367,Education,Large,Dindigul,0,1,0,2.7,88,1,1,0,0
+Business_368,Education,Large,Chennai,1,1,1,3.3,7,0,0,2,0
+Business_369,Food & Beverage,Small,Tiruchirappalli,1,1,0,4.3,48,0,0,1,1
+Business_370,Real Estate,Large,Madurai,0,1,1,3.2,17,0,2,3,1
+Business_371,Hotel,Large,Tirunelveli,0,1,1,2.6,34,0,0,1,0
+Business_372,Salon,Large,Tiruchirappalli,1,1,1,3.7,10,1,1,1,1
+Business_373,Education,Small,Salem,0,0,1,4.3,20,0,0,3,0
+Business_374,Real Estate,Small,Tirunelveli,1,1,1,3.4,84,0,0,0,0
+Business_375,IT Services,Medium,Chennai,0,0,1,4.7,30,1,0,3,1
+Business_376,Pharmacy,Medium,Tirunelveli,1,1,0,3.0,9,0,1,0,1
+Business_377,Automobile,Small,Chennai,0,1,0,4.0,59,0,0,1,0
+Business_378,Healthcare,Large,Dindigul,0,0,0,2.9,28,0,0,5,0
+Business_379,Pharmacy,Large,Dindigul,1,0,0,4.1,88,1,0,5,1
+Business_380,Jewelry,Small,Dindigul,1,0,1,4.0,20,1,0,1,0
+Business_381,Automobile,Medium,Salem,1,1,0,2.6,45,1,0,1,0
+Business_382,Pharmacy,Large,Tiruchirappalli,0,0,1,2.7,12,1,1,2,1
+Business_383,Education,Large,Tirunelveli,1,0,1,3.9,10,0,1,3,0
+Business_384,Hotel,Medium,Tirunelveli,1,0,0,3.0,24,0,0,2,0
+Business_385,IT Services,Large,Erode,0,0,0,2.5,1,0,1,5,0
+Business_386,Education,Small,Tirunelveli,0,0,0,3.9,51,0,3,4,1
+Business_387,Salon,Small,Dindigul,1,1,1,4.4,57,0,0,3,1
+Business_388,Gym,Large,Erode,1,1,0,2.6,20,0,0,5,0
+Business_389,Salon,Medium,Erode,0,1,0,2.7,9,1,1,2,1
+Business_390,Textile,Medium,Dindigul,1,1,0,4.2,163,1,1,3,1
+Business_391,Automobile,Large,Vellore,0,1,0,4.3,27,0,2,4,1
+Business_392,IT Services,Medium,Tirunelveli,1,0,1,4.4,256,0,2,2,1
+Business_393,Pharmacy,Small,Dindigul,1,1,0,4.3,60,0,3,1,1
+Business_394,Hotel,Large,Coimbatore,0,1,0,3.7,2,0,0,3,0
+Business_395,Gym,Large,Salem,1,1,0,2.8,15,0,1,2,0
+Business_396,Real Estate,Medium,Coimbatore,1,0,0,2.7,49,0,1,2,0
+Business_397,Jewelry,Small,Tiruchirappalli,0,1,0,4.0,18,0,2,3,1
+Business_398,Pharmacy,Large,Chennai,0,0,0,3.3,40,0,1,3,0
+Business_399,Automobile,Large,Dindigul,0,0,0,4.5,0,0,1,3,1
+Business_400,Retail Store,Large,Coimbatore,1,0,1,3.0,7,0,0,0,0
+Business_401,Jewelry,Small,Madurai,1,0,0,3.5,22,1,0,2,1
+Business_402,Hotel,Large,Salem,1,1,1,4.4,58,1,0,0,1
+Business_403,Retail Store,Small,Tirunelveli,1,1,0,2.9,11,0,1,1,0
+Business_404,Jewelry,Small,Tiruchirappalli,1,1,1,2.9,53,0,0,3,1
+Business_405,Real Estate,Large,Erode,0,1,0,3.9,130,1,2,1,1
+Business_406,Hotel,Small,Erode,0,0,0,2.7,9,0,1,0,0
+Business_407,Real Estate,Large,Erode,1,0,1,4.5,215,0,0,3,1
+Business_408,Textile,Large,Chennai,1,1,0,2.9,90,0,0,3,1
+Business_409,Gym,Large,Chennai,1,1,1,4.3,5,1,1,3,1
+Business_410,Salon,Large,Coimbatore,1,1,0,4.9,56,0,0,1,1
+Business_411,Textile,Small,Coimbatore,1,1,0,2.5,39,1,0,1,1
+Business_412,Real Estate,Large,Tirunelveli,1,1,0,5.0,14,0,1,2,1
+Business_413,Textile,Small,Salem,1,1,1,4.2,7,0,0,5,1
+Business_414,Restaurant,Large,Dindigul,1,1,0,2.6,11,0,0,0,0
+Business_415,Healthcare,Medium,Vellore,1,0,0,2.7,64,1,1,0,0
+Business_416,Automobile,Large,Chennai,1,0,0,5.0,13,0,0,0,0
+Business_417,Textile,Medium,Vellore,0,1,1,3.8,98,1,0,3,1
+Business_418,Salon,Medium,Tirunelveli,1,0,1,5.0,97,0,2,1,1
+Business_419,Automobile,Large,Madurai,0,0,1,2.7,240,1,0,2,1
+Business_420,Gym,Large,Madurai,0,1,1,4.5,66,0,2,1,1
+Business_421,Retail Store,Large,Chennai,0,1,1,4.8,63,0,0,0,0
+Business_422,Education,Small,Vellore,0,1,1,4.8,119,1,2,0,1
+Business_423,Hotel,Large,Coimbatore,0,1,1,2.9,58,0,0,2,0
+Business_424,Healthcare,Small,Vellore,0,1,1,3.1,10,1,0,1,1
+Business_425,Automobile,Medium,Chennai,0,0,0,4.9,7,1,0,5,1
+Business_426,Pharmacy,Large,Madurai,0,0,1,4.8,109,0,2,0,1
+Business_427,Restaurant,Small,Tiruchirappalli,1,1,0,4.0,84,0,0,0,0
+Business_428,Food & Beverage,Small,Chennai,0,1,0,3.4,36,0,0,2,0
+Business_429,Pharmacy,Small,Dindigul,1,0,0,2.7,7,0,0,5,0
+Business_430,Jewelry,Small,Tiruchirappalli,1,0,1,3.0,67,0,2,2,1
+Business_431,Textile,Small,Coimbatore,1,1,1,3.0,110,0,0,2,1
+Business_432,Food & Beverage,Small,Salem,1,0,0,4.2,15,0,2,0,1
+Business_433,Restaurant,Medium,Madurai,1,1,1,3.4,28,1,0,3,1
+Business_434,Jewelry,Small,Vellore,0,0,0,4.2,29,1,0,3,1
+Business_435,Hotel,Small,Tirunelveli,1,0,0,2.8,37,0,1,4,1
+Business_436,Jewelry,Medium,Salem,0,0,0,4.9,13,0,2,2,1
+Business_437,Healthcare,Large,Madurai,1,1,1,3.5,18,1,1,2,1
+Business_438,Education,Large,Erode,1,1,0,4.7,4,1,2,0,1
+Business_439,IT Services,Medium,Salem,1,1,1,3.0,11,0,0,2,1
+Business_440,IT Services,Large,Tirunelveli,1,1,1,3.1,2,1,0,1,1
+Business_441,IT Services,Small,Tirunelveli,1,0,0,4.0,175,1,3,3,1
+Business_442,IT Services,Large,Dindigul,1,1,1,3.3,36,0,2,0,1
+Business_443,Textile,Medium,Vellore,1,1,0,2.7,111,0,0,3,1
+Business_444,Real Estate,Medium,Tirunelveli,0,0,1,2.7,19,0,0,0,0
+Business_445,Gym,Medium,Tirunelveli,1,1,0,2.8,90,0,0,2,0
+Business_446,Retail Store,Small,Tiruchirappalli,1,1,1,3.9,143,0,0,1,1
+Business_447,Healthcare,Large,Madurai,1,1,0,3.3,5,0,0,3,1
+Business_448,Salon,Small,Tiruchirappalli,1,1,0,3.0,15,0,0,2,1
+Business_449,Gym,Medium,Dindigul,1,0,0,3.3,12,0,0,3,0
+Business_450,Retail Store,Small,Salem,1,0,1,4.8,42,0,1,3,1
+Business_451,Education,Small,Salem,0,1,0,3.3,93,0,1,2,1
+Business_452,Healthcare,Small,Vellore,1,0,1,2.6,19,0,0,5,0
+Business_453,Salon,Small,Tirunelveli,1,1,1,4.6,82,0,0,1,0
+Business_454,Healthcare,Medium,Erode,0,1,0,3.6,33,1,0,2,1
+Business_455,Education,Small,Tirunelveli,1,1,1,3.0,79,1,0,1,1
+Business_456,Healthcare,Large,Coimbatore,0,1,0,3.1,49,0,2,3,0
+Business_457,Jewelry,Large,Dindigul,0,1,0,4.0,29,1,0,0,0
+Business_458,Hotel,Medium,Chennai,0,0,1,4.7,8,0,1,2,0
+Business_459,Restaurant,Large,Dindigul,1,0,1,2.8,79,0,2,1,1
+Business_460,Restaurant,Medium,Dindigul,1,1,0,3.7,24,1,1,0,1
+Business_461,Gym,Medium,Tirunelveli,1,0,0,4.3,103,0,0,0,0
+Business_462,Education,Large,Chennai,1,1,0,3.0,6,0,2,2,1
+Business_463,Hotel,Small,Salem,0,1,0,5.0,33,0,2,2,1
+Business_464,Education,Medium,Salem,0,0,0,3.0,26,1,1,1,1
+Business_465,Retail Store,Small,Erode,1,1,1,3.7,24,1,2,1,1
+Business_466,Salon,Medium,Tirunelveli,0,1,1,3.2,31,0,3,4,1
+Business_467,Restaurant,Small,Madurai,1,1,0,4.3,22,0,0,0,0
+Business_468,Hotel,Medium,Madurai,0,1,1,4.1,138,0,1,3,1
+Business_469,Automobile,Small,Chennai,0,1,1,4.4,11,1,3,1,1
+Business_470,Salon,Medium,Salem,1,1,1,3.4,73,0,0,1,1
+Business_471,Food & Beverage,Small,Erode,0,1,1,3.3,61,0,2,1,1
+Business_472,Hotel,Medium,Coimbatore,1,0,1,4.1,102,0,1,5,1
+Business_473,Retail Store,Large,Tiruchirappalli,0,1,0,4.7,13,1,3,1,1
+Business_474,Healthcare,Small,Coimbatore,1,1,0,4.3,2,0,0,1,0
+Business_475,Gym,Large,Salem,1,0,1,3.8,75,0,1,3,1
+Business_476,Hotel,Large,Coimbatore,0,1,1,3.0,92,0,2,2,1
+Business_477,IT Services,Large,Vellore,1,0,0,3.7,12,0,2,0,0
+Business_478,IT Services,Small,Dindigul,0,1,0,4.9,154,1,0,0,1
+Business_479,Real Estate,Large,Erode,1,1,1,4.6,22,0,0,0,0
+Business_480,Automobile,Large,Vellore,0,1,0,3.6,64,0,3,1,1
+Business_481,Education,Small,Erode,1,1,0,3.9,0,0,1,3,1
+Business_482,Healthcare,Medium,Madurai,0,0,0,3.3,10,0,0,1,0
+Business_483,Gym,Large,Tirunelveli,1,1,1,2.8,74,1,2,0,1
+Business_484,Education,Small,Tiruchirappalli,0,1,0,4.6,4,1,1,1,1
+Business_485,Pharmacy,Large,Coimbatore,0,0,1,3.7,37,0,0,5,0
+Business_486,Healthcare,Small,Tirunelveli,0,0,0,4.9,47,1,2,0,1
+Business_487,Gym,Small,Vellore,1,1,1,3.2,16,1,0,3,1
+Business_488,Real Estate,Medium,Coimbatore,0,1,1,4.1,6,0,3,5,1
+Business_489,Real Estate,Large,Madurai,0,0,1,4.6,97,0,2,5,1
+Business_490,Education,Small,Vellore,1,1,1,4.5,69,0,0,0,0
+Business_491,Education,Medium,Chennai,0,0,1,4.9,203,0,2,3,1
+Business_492,Real Estate,Medium,Dindigul,1,0,1,3.0,5,1,2,3,1
+Business_493,Healthcare,Medium,Coimbatore,0,1,0,4.4,43,0,0,0,0
+Business_494,Salon,Small,Vellore,0,1,1,3.3,21,0,0,0,0
+Business_495,IT Services,Small,Erode,1,1,0,3.4,6,0,1,4,1
+Business_496,Healthcare,Small,Vellore,0,1,0,4.4,3,0,2,3,1
+Business_497,Healthcare,Large,Erode,0,1,0,4.9,1,0,0,3,0
+Business_498,Food & Beverage,Small,Chennai,0,1,1,3.1,11,1,0,4,1
+Business_499,Gym,Medium,Chennai,1,1,0,3.5,207,0,0,1,0
+Business_500,IT Services,Large,Chennai,1,0,1,4.8,9,1,1,5,1
+Business_501,Food & Beverage,Small,Chennai,1,0,1,3.3,42,0,1,0,0
+Business_502,Textile,Small,Salem,1,0,0,2.9,6,0,0,1,0
+Business_503,Food & Beverage,Large,Tirunelveli,0,0,0,3.8,7,0,0,0,0
+Business_504,Restaurant,Large,Tirunelveli,0,1,0,3.1,97,1,1,2,1
+Business_505,Jewelry,Large,Madurai,1,0,0,4.9,152,0,1,2,1
+Business_506,Textile,Small,Coimbatore,1,0,1,2.6,23,0,0,4,1
+Business_507,Automobile,Medium,Madurai,1,1,0,2.5,120,0,2,5,1
+Business_508,Jewelry,Small,Tiruchirappalli,1,1,1,2.8,189,1,0,1,1
+Business_509,Jewelry,Medium,Madurai,0,0,0,3.5,27,0,2,5,1
+Business_510,Retail Store,Medium,Salem,1,1,1,2.9,22,0,0,1,1
+Business_511,Hotel,Large,Madurai,1,1,0,4.5,45,1,1,3,1
+Business_512,Education,Medium,Vellore,0,1,0,2.9,48,1,3,0,1
+Business_513,Salon,Small,Madurai,1,1,0,2.5,1,0,1,2,0
+Business_514,Gym,Small,Madurai,1,0,1,3.5,9,0,1,0,0
+Business_515,Restaurant,Medium,Salem,0,1,1,3.6,33,0,1,1,0
+Business_516,Restaurant,Small,Vellore,0,1,1,2.5,45,1,1,0,1
+Business_517,Jewelry,Small,Vellore,1,1,0,4.8,50,1,1,0,1
+Business_518,Pharmacy,Small,Tirunelveli,0,0,0,4.8,61,0,1,0,0
+Business_519,Salon,Large,Vellore,0,1,1,3.6,18,1,3,1,1
+Business_520,Food & Beverage,Large,Coimbatore,0,1,0,3.5,12,0,3,4,1
+Business_521,Textile,Large,Vellore,0,0,1,3.4,5,1,0,1,0
+Business_522,Pharmacy,Medium,Dindigul,0,0,1,4.7,48,0,0,4,1
+Business_523,Automobile,Medium,Tirunelveli,1,1,1,4.8,4,1,2,3,1
+Business_524,Jewelry,Small,Dindigul,1,0,1,3.4,167,0,0,5,1
+Business_525,Food & Beverage,Large,Tirunelveli,0,1,0,2.6,45,0,3,5,1
+Business_526,Healthcare,Medium,Dindigul,1,1,0,2.9,52,0,2,3,1
+Business_527,Gym,Small,Madurai,1,1,1,3.2,1,0,1,5,1
+Business_528,Restaurant,Medium,Tiruchirappalli,1,0,0,4.6,96,0,0,1,0
+Business_529,Food & Beverage,Small,Erode,1,0,1,3.4,77,0,1,1,1
+Business_530,Restaurant,Medium,Tirunelveli,1,0,0,3.6,6,0,2,2,1
+Business_531,Restaurant,Small,Salem,1,1,1,3.8,25,1,1,2,1
+Business_532,Hotel,Medium,Dindigul,0,1,1,3.1,78,0,0,0,0
+Business_533,Pharmacy,Small,Chennai,0,1,1,3.9,22,0,3,1,1
+Business_534,Salon,Large,Tiruchirappalli,1,0,1,3.1,33,0,2,5,1
+Business_535,Textile,Medium,Dindigul,0,1,0,4.3,19,1,0,0,0
+Business_536,Salon,Small,Vellore,1,1,0,2.8,123,0,1,0,1
+Business_537,Real Estate,Medium,Vellore,0,0,0,5.0,81,1,1,1,1
+Business_538,Education,Small,Coimbatore,0,1,1,4.1,60,0,2,2,1
+Business_539,Food & Beverage,Medium,Erode,1,1,0,3.8,33,0,3,2,1
+Business_540,Jewelry,Large,Tirunelveli,0,1,1,4.2,34,1,0,3,1
+Business_541,Education,Medium,Erode,1,1,0,2.9,2,0,0,4,1
+Business_542,IT Services,Small,Coimbatore,0,1,0,2.8,175,0,2,3,1
+Business_543,IT Services,Medium,Coimbatore,0,0,0,5.0,0,0,0,5,1
+Business_544,Pharmacy,Large,Tiruchirappalli,1,0,0,3.5,2,0,0,2,0
+Business_545,Automobile,Small,Chennai,1,0,0,3.4,8,1,2,0,1
+Business_546,Jewelry,Small,Coimbatore,1,0,0,3.8,33,0,1,1,0
+Business_547,Pharmacy,Large,Erode,1,1,1,2.7,39,1,2,3,1
+Business_548,Healthcare,Medium,Dindigul,1,0,0,2.5,25,0,1,3,0
+Business_549,Jewelry,Small,Madurai,1,0,1,4.6,34,1,0,1,1
+Business_550,Gym,Large,Coimbatore,1,1,1,4.4,48,0,2,2,1
+Business_551,Textile,Large,Chennai,1,0,1,4.7,28,1,1,0,1
+Business_552,Education,Medium,Tiruchirappalli,1,0,1,4.3,23,0,2,0,1
+Business_553,IT Services,Small,Vellore,1,1,0,3.4,45,1,2,2,1
+Business_554,Restaurant,Small,Salem,0,0,1,4.3,22,0,1,2,1
+Business_555,Gym,Small,Dindigul,1,1,0,2.6,63,0,1,1,0
+Business_556,Salon,Medium,Tiruchirappalli,1,1,0,4.2,50,1,2,4,1
+Business_557,Textile,Large,Erode,1,1,0,3.8,1,0,3,5,1
+Business_558,Textile,Small,Tirunelveli,0,1,1,3.9,49,0,2,3,1
+Business_559,Salon,Large,Chennai,1,1,0,4.8,121,0,0,3,1
+Business_560,Food & Beverage,Large,Dindigul,1,1,1,3.8,240,0,2,2,1
+Business_561,Salon,Small,Tiruchirappalli,1,1,1,3.2,34,0,1,4,1
+Business_562,Textile,Medium,Tiruchirappalli,1,1,1,2.6,26,0,2,1,1
+Business_563,Food & Beverage,Large,Chennai,0,1,1,4.4,66,1,0,4,1
+Business_564,Salon,Medium,Dindigul,0,1,1,3.2,44,1,3,4,1
+Business_565,Food & Beverage,Small,Vellore,1,1,0,2.8,37,0,0,3,0
+Business_566,Retail Store,Medium,Vellore,1,0,1,4.6,288,0,0,5,1
+Business_567,Hotel,Medium,Dindigul,1,0,1,5.0,58,1,3,2,1
+Business_568,Automobile,Large,Chennai,1,1,1,4.1,173,1,3,2,1
+Business_569,Salon,Medium,Salem,1,1,0,3.5,176,0,0,2,1
+Business_570,Restaurant,Small,Tirunelveli,1,0,1,2.8,23,0,0,3,0
+Business_571,Jewelry,Large,Chennai,1,1,0,4.1,16,0,0,1,1
+Business_572,Hotel,Large,Dindigul,0,0,0,4.5,10,0,3,0,1
+Business_573,IT Services,Large,Vellore,0,1,0,2.8,19,0,3,4,1
+Business_574,Retail Store,Large,Tiruchirappalli,0,1,1,3.2,34,0,1,2,0
+Business_575,Retail Store,Medium,Chennai,0,1,0,3.1,1,0,1,0,0
+Business_576,Restaurant,Medium,Dindigul,1,1,0,4.5,6,0,0,3,1
+Business_577,Hotel,Small,Erode,1,0,1,4.8,15,0,1,4,1
+Business_578,Jewelry,Small,Chennai,0,0,0,2.9,59,0,1,1,0
+Business_579,Jewelry,Small,Chennai,1,1,1,3.0,36,0,0,4,1
+Business_580,Hotel,Large,Dindigul,0,0,0,4.3,11,0,1,3,0
+Business_581,Real Estate,Small,Vellore,1,1,1,2.9,82,0,1,3,1
+Business_582,Restaurant,Small,Coimbatore,1,0,0,4.0,14,0,1,1,0
+Business_583,Automobile,Large,Vellore,1,0,0,4.7,113,0,2,0,1
+Business_584,Salon,Medium,Erode,1,1,0,2.7,65,0,0,4,1
+Business_585,Education,Small,Tirunelveli,0,0,1,3.5,78,0,1,4,1
+Business_586,Textile,Medium,Coimbatore,1,1,0,4.7,18,0,0,1,1
+Business_587,Food & Beverage,Small,Madurai,0,1,0,4.2,81,0,2,3,1
+Business_588,Retail Store,Small,Erode,1,1,0,3.6,85,1,1,3,1
+Business_589,Salon,Small,Tiruchirappalli,1,1,0,2.8,0,0,2,1,1
+Business_590,IT Services,Small,Tirunelveli,1,1,1,2.7,20,0,3,4,1
+Business_591,Healthcare,Medium,Dindigul,1,0,1,4.3,9,1,1,0,1
+Business_592,IT Services,Small,Tirunelveli,1,1,1,2.7,246,0,0,2,1
+Business_593,Gym,Large,Tirunelveli,0,1,0,2.9,123,0,0,2,0
+Business_594,Retail Store,Small,Tiruchirappalli,0,1,0,2.8,102,0,0,2,0
+Business_595,Salon,Medium,Salem,1,1,0,3.4,32,0,0,3,1
+Business_596,Retail Store,Large,Vellore,0,0,1,3.1,14,1,0,0,0
+Business_597,Retail Store,Small,Madurai,1,1,1,4.9,86,0,0,0,1
+Business_598,Gym,Medium,Salem,0,1,1,4.0,82,1,3,3,1
+Business_599,Real Estate,Medium,Coimbatore,1,0,0,4.2,25,1,0,2,1
+Business_600,Automobile,Large,Salem,0,1,1,4.3,68,0,0,4,1

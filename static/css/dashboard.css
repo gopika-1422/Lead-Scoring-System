@@ -1,0 +1,2 @@
+/* dashboard.css — supplementary overrides */
+.status-select { font-size:12px;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);cursor:pointer }
