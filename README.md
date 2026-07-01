@@ -31,6 +31,8 @@ This project is deployment-ready for **Render**, **Railway**, **Vercel** (via a 
 - SQLite database (`lead_scoring.db`) is created automatically on first run via `init_db()`.
 - Entry point: `app.py` (`app = Flask(__name__)`), production server: `gunicorn app:app`.
 - Set `DEBUG = False` in `config.py` before deploying to production.
+- **Python version is pinned to 3.11.9** via `runtime.txt` / `render.yaml`'s `PYTHON_VERSION`. This avoids build failures on platforms that default to a newer Python (e.g. 3.13/3.14) for which `pandas==2.2.2` has no prebuilt wheel and would otherwise try to compile from source and fail.
+- `render.yaml` and `Procfile` are included so Render/Railway auto-detect the build (`pip install -r requirements.txt && python train_model.py`) and start (`gunicorn app:app`) commands.
 
 ---
 
